@@ -84,7 +84,13 @@
   .btn { display: inline-flex; gap: 18px; justify-content: space-between; align-items: center; padding: 14px 18px; text-decoration: none; border: 1px solid var(--bone); transition: background .2s, color .2s, border-color .2s; }
   .btn.solid { background: var(--bone); color: var(--night); }
   .btn:hover, .btn:focus-visible { background: var(--ember); border-color: var(--ember); color: var(--night); }
-  .selects { margin-top: 56px; }
+  .index { list-style: none; border-top: 1px solid var(--rule); margin-top: 28px; }
+  .index a { display: grid; grid-template-columns: 3em 1fr auto; align-items: baseline; padding: 12px 2px; border-bottom: 1px solid var(--rule); text-decoration: none; transition: color .2s, padding .2s; }
+  .index a .num { color: var(--dim); }
+  .index a .display { font-size: 34px; }
+  .index a .arrow { color: var(--dim); }
+  .index a:hover, .index a:focus-visible { color: var(--ember); padding-left: 8px; }
+  .selects { margin: 0 0 56px; }
   .selects .grid { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
   @media (min-width: 860px) { .selects .grid { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
   .sub { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
@@ -181,31 +187,36 @@
         <p class="avail">Available for runway, editorial and commercial work in the SF Bay Area.</p>
         <div class="ctas">
           <a class="btn solid label" href="#contact"><span>Book Aurum</span><span>→</span></a>
-          <a class="btn label" href="#digitals"><span>Digitals</span><span>→</span></a>
         </div>
+        <ul class="index">
+          <li><a href="#portfolio"><span class="label num">01</span><span class="display">Portfolio</span><span class="label arrow">→</span></a></li>
+          <li><a href="#runway"><span class="label num">02</span><span class="display">Runway</span><span class="label arrow">→</span></a></li>
+          <li><a href="#digitals"><span class="label num">03</span><span class="display">Digitals</span><span class="label arrow">→</span></a></li>
+          <li><a href="#contact"><span class="label num">04</span><span class="display">Contact</span><span class="label arrow">→</span></a></li>
+        </ul>
       </div>
-    </div>
-    <div class="selects" id="selects-wrap">
-      <div class="sub"><span class="label dim">Selected work</span><a class="label" href="#portfolio">Portfolio →</a></div>
-      <div class="grid" id="selects"></div>
     </div>
   </section>
 
   <!-- PORTFOLIO (shoots) -->
   <section data-page="portfolio">
-    <div class="head"><h2 class="display">Portfolio</h2><span class="label dim" id="pf-count"></span></div>
+    <div class="head"><h2 class="display">Portfolio</h2><span class="label dim">01 / <span id="pf-count">Portfolio</span></span></div>
+    <div class="selects" id="selects-wrap">
+      <div class="sub"><span class="label dim">Selects</span></div>
+      <div class="grid" id="selects"></div>
+    </div>
     <div id="shoots"></div>
   </section>
 
   <!-- RUNWAY -->
   <section data-page="runway">
-    <div class="head"><h2 class="display">Runway</h2><span class="label dim" id="rw-count"></span></div>
+    <div class="head"><h2 class="display">Runway</h2><span class="label dim">02 / <span id="rw-count">Shows</span></span></div>
     <div id="shows"></div>
   </section>
 
   <!-- DIGITALS -->
   <section data-page="digitals">
-    <div class="head"><h2 class="display">Digitals</h2><span class="label dim">Comp card</span></div>
+    <div class="head"><h2 class="display">Digitals</h2><span class="label dim">03 / Comp card</span></div>
     <div class="comp">
       <div class="card">
         <div class="who">Aurum<br>Kathuria</div>
@@ -234,7 +245,7 @@
 
   <!-- CONTACT -->
   <section data-page="contact">
-    <div class="head"><h2 class="display">Contact</h2><span class="label dim">Booking</span></div>
+    <div class="head"><h2 class="display">Contact</h2><span class="label dim">04 / Booking</span></div>
     <div class="contact">
       <p>Bookings, shoots and collaborations. Based in San Francisco. Instagram DMs are the fastest way to reach me.</p>
       <div class="label pref">Preferred</div>

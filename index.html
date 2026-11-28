@@ -7,6 +7,9 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%235c1a24'/%3E%3Cpath fill='%23eee7dc' fill-rule='evenodd' d='M20 54 27 10h10l7 44h-9l-1.2-9h-3.6L29 54zM31 37h2l-1-11z'/%3E%3C/svg%3E">
 <title>Aurum Kathuria · Model</title>
 <meta name="description" content="Aurum Kathuria, model based in San Francisco. 5'11&quot;. Portfolio, runway, digitals and booking.">
+<meta property="og:title" content="Aurum Kathuria · Model">
+<meta property="og:image" content="https://model.auru.mk/photos/hero/hero-1600.jpg">
+<link rel="preload" as="image" href="photos/hero/hero-1600.jpg" imagesrcset="photos/hero/hero-960.jpg 960w, photos/hero/hero-1600.jpg 1600w, photos/hero/hero-2560.jpg 2560w" imagesizes="(min-width: 860px) 52vw, 100vw">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -71,7 +74,7 @@
   /* Home */
   .intro { display: grid; gap: 22px; }
   @media (min-width: 860px) { .intro { grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: end; } }
-  .intro .ph { aspect-ratio: 4 / 5; }
+  .intro .ph { aspect-ratio: 2 / 3; }
   .intro h1 { font-size: clamp(68px, 16vw, 150px); }
   .intro .role { color: var(--ember); margin: 14px 0 22px; }
   .stats-line { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 14px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
@@ -167,7 +170,7 @@
   <!-- HOME -->
   <section data-page="home">
     <div class="intro">
-      <div class="ph" id="hero" data-label="Cover photo"></div>
+      <div class="ph" id="hero" data-label="Cover photo"><img src="photos/hero/hero-1600.jpg" srcset="photos/hero/hero-960.jpg 960w, photos/hero/hero-1600.jpg 1600w, photos/hero/hero-2560.jpg 2560w" sizes="(min-width: 860px) 52vw, 100vw" width="1600" height="2400" alt="Aurum Kathuria" fetchpriority="high" decoding="async"></div>
       <div>
         <h1 class="display">Aurum<br>Kathuria</h1>
         <div class="label role">Model · San Francisco</div>
@@ -391,9 +394,18 @@
     (d.shoots || []).forEach(function (e) { (e.photos || []).forEach(function (p) { all.push({ p: p, e: e, kind: 'shoot' }); }); });
     (d.runway || []).forEach(function (e) { (e.photos || []).forEach(function (p) { all.push({ p: p, e: e, kind: 'runway' }); }); });
     var ranked = all.filter(function (x) { return typeof x.p.featured === 'number'; }).sort(function (a, b) { return a.p.featured - b.p.featured; });
-    var hero = ranked[0] || all[0];
-    if (hero) fillPh(document.getElementById('hero'), hero.p, 'Aurum Kathuria', true);
-    var picks = ranked.length ? ranked.slice(1, 7) : all.slice(1, 7);
+    // The hero is a fixed photo (photos/hero/); keep it out of the selects
+    var HERO_ID = '94d7e745-8179-5ef6-926f-171d446af29a';
+    var heroEl = document.getElementById('hero'), fixed = !!heroEl.querySelector('img');
+    if (fixed) {
+      all = all.filter(function (x) { return x.p.id !== HERO_ID; });
+      ranked = ranked.filter(function (x) { return x.p.id !== HERO_ID; });
+    } else {
+      var hero = ranked[0] || all[0];
+      if (hero) fillPh(heroEl, hero.p, 'Aurum Kathuria', true);
+    }
+    var skip = fixed ? 0 : 1;
+    var picks = ranked.length ? ranked.slice(skip, skip + 6) : all.slice(skip, skip + 6);
     var box = document.getElementById('selects');
     if (!picks.length) { document.getElementById('selects-wrap').hidden = true; return; }
     picks.forEach(function (x) {

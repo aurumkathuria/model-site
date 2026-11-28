@@ -117,6 +117,11 @@
   @media (min-width: 640px) { .shows { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 980px) { .shows { grid-template-columns: repeat(3, 1fr); } }
   .shows .cover .title { font-size: clamp(54px, 13vw, 76px); }
+  a.cover { display: block; text-decoration: none; color: inherit; }
+  .cover .ig { position: absolute; top: 12px; right: 12px; z-index: 2; font-size: 10px; opacity: .75; transition: opacity .2s, color .2s; }
+  a.cover:hover .ig, a.cover:focus-visible .ig { opacity: 1; color: var(--ember); }
+  .frame figcaption span:last-child { text-transform: none; letter-spacing: .08em; }
+  .pref { color: var(--ember); margin: 0 0 8px; }
 
   .next { display: inline-block; margin-top: 30px; text-decoration: none; border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
   .next:hover { color: var(--ember); border-color: var(--ember); }
@@ -204,7 +209,7 @@
   <!-- PORTFOLIO -->
   <section data-page="portfolio">
     <div class="head"><h2 class="display">Portfolio</h2><span class="label">02 / Contact sheet</span></div>
-    <div class="sheet">
+    <div class="sheet" id="portfolio-list">
       <figure class="frame"><div class="ph" data-label="Frame 01"><img src="photos/portfolio-1.jpg" alt=""></div><figcaption><span>01</span><span>▸</span></figcaption></figure>
       <figure class="frame"><div class="ph" data-label="Frame 02"><img src="photos/portfolio-2.jpg" alt=""></div><figcaption><span>02</span><span>▸</span></figcaption></figure>
       <figure class="frame"><div class="ph" data-label="Frame 03"><img src="photos/portfolio-3.jpg" alt=""></div><figcaption><span>03</span><span>▸</span></figcaption></figure>
@@ -218,7 +223,7 @@
   <!-- RUNWAY -->
   <section data-page="runway">
     <div class="head"><h2 class="display">Runway</h2><span class="label">03 / 2026</span></div>
-    <div class="shows">
+    <div class="shows" id="runway-list">
       <div class="cover"><div class="ph"><img src="photos/runway-transfers.jpg" alt="Runway look, Transfers"></div>
         <div class="text"><div class="label kicker">Show 16</div><h3 class="display title">Transfers</h3><div class="label credit">Nov '26</div></div></div>
       <div class="cover"><div class="ph"><img src="photos/runway-cobalt.jpg" alt="Runway look, Cobalt"></div>
@@ -237,7 +242,8 @@
   <section data-page="contact">
     <div class="head"><h2 class="display">Contact</h2><span class="label">04 / Booking</span></div>
     <div class="contact">
-      <p>Bookings, shoots and collaborations. Based in San Francisco.</p>
+      <p>Bookings, shoots and collaborations. Based in San Francisco. Instagram DMs are the fastest way to reach me.</p>
+      <div class="label pref">Preferred</div>
       <div class="btns">
         <a class="btn solid label" href="https://ig.me/m/whoa_aurum" target="_blank" rel="noopener"><span>Message on Instagram</span><span>→</span></a>
         <a class="btn label" href="https://www.instagram.com/whoa_aurum/" target="_blank" rel="noopener"><span>@whoa_aurum</span><span>↗</span></a>
@@ -254,11 +260,65 @@
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   // Placeholder for any photo file that isn't uploaded yet
-  document.querySelectorAll('.ph img').forEach(function (img) {
+  function bindPh(img) {
     function miss() { img.parentElement.classList.add('missing'); }
     if (img.complete && img.naturalWidth === 0) miss();
     img.addEventListener('error', miss);
-  });
+  }
+  document.querySelectorAll('.ph img').forEach(bindPh);
+
+  // Runway + Portfolio come from site.json, published by Tearsheet Studio.
+  // If it's missing or a list is empty, the placeholders above stay.
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function photo(src, alt, label) {
+    var ph = el('div', 'ph'); if (label) ph.dataset.label = label;
+    var img = new Image(); img.src = src; img.alt = alt || ''; img.loading = 'lazy'; img.decoding = 'async';
+    ph.appendChild(img); bindPh(img);
+    return ph;
+  }
+  function renderRunway(list) {
+    var box = document.getElementById('runway-list');
+    if (!box || !Array.isArray(list) || !list.length) return;
+    box.textContent = '';
+    list.forEach(function (r) {
+      var card = el(r.instagram ? 'a' : 'div', 'cover');
+      if (r.instagram) { card.href = r.instagram; card.target = '_blank'; card.rel = 'noopener'; card.setAttribute('aria-label', (r.title || 'Look') + ' on Instagram'); }
+      card.appendChild(photo(r.cover, r.title ? 'Runway look, ' + r.title : 'Runway look'));
+      if (r.instagram) card.appendChild(el('span', 'label ig', 'Instagram ↗'));
+      var t = el('div', 'text');
+      var k = el('div', 'label kicker', r.kicker || '');
+      if (r.accent && /^#[0-9a-f]{3,8}$/i.test(r.accent)) { k.style.color = r.accent; k.style.opacity = 1; }
+      t.appendChild(k);
+      t.appendChild(el('h3', 'display title', r.title || ''));
+      if (r.credit) t.appendChild(el('div', 'label credit', r.credit));
+      card.appendChild(t);
+      box.appendChild(card);
+    });
+  }
+  function renderPortfolio(list) {
+    var box = document.getElementById('portfolio-list');
+    if (!box || !Array.isArray(list) || !list.length) return;
+    box.textContent = '';
+    list.forEach(function (p, i) {
+      var f = el('figure', 'frame');
+      var n = String(i + 1).padStart(2, '0');
+      f.appendChild(photo(p.src, p.alt, 'Frame ' + n));
+      var cap = el('figcaption');
+      cap.appendChild(el('span', null, n));
+      cap.appendChild(el('span', null, p.credit || '▸'));
+      f.appendChild(cap);
+      box.appendChild(f);
+    });
+  }
+  fetch('site.json', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) { if (!d) return; renderRunway(d.runway); renderPortfolio(d.portfolio); })
+    .catch(function () {});
 
   // Menu
   var btn = document.querySelector('.menu-btn');

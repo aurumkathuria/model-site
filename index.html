@@ -62,6 +62,8 @@
   .ph img.in { opacity: 1; }
   .ph.missing img { display: none; }
   .ph.missing::after { content: attr(data-label); position: absolute; left: 12px; top: 10px; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: rgba(238, 231, 220, .45); }
+  .ph.natural { aspect-ratio: auto; min-height: 120px; }
+  .ph.natural img { height: auto; }
   .cap { display: flex; justify-content: space-between; gap: 10px; padding-top: 7px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
   .cap a { text-decoration: none; color: var(--bone); }
   .cap a:hover { color: var(--ember); }
@@ -108,6 +110,7 @@
   @media (min-width: 860px) { .show { grid-template-columns: 280px 1fr; gap: 32px; } }
   .show .date { color: var(--ember); }
   .show h3 { font-size: clamp(36px, 7vw, 52px); margin: 6px 0 8px; }
+  .show h3 a { text-decoration: none; } .show h3 a:hover { color: var(--ember); }
   .show .meta { color: var(--dim); display: grid; gap: 2px; }
   .show .meta a { color: var(--bone); text-decoration: none; }
   .show .meta a:hover { color: var(--ember); }
@@ -271,7 +274,7 @@
   function frame(p, alt, ratio, capLeft, capRight) {
     var f = el('figure');
     var ph = el('div', 'ph');
-    if (ratio && p.w && p.h) ph.style.aspectRatio = p.w + ' / ' + p.h;
+    if (ratio) { if (p.w && p.h) ph.style.aspectRatio = p.w + ' / ' + p.h; else ph.classList.add('natural'); }
     fillPh(ph, p, alt);
     f.appendChild(ph);
     var c = el('figcaption', 'cap');
@@ -317,6 +320,71 @@
     return { version: 1, runway: order.map(function (k) { return byShow[k]; }), shoots: [] };
   }
 
+  /* ---------- Tearsheet v2 (events / looks / photos) → page model ---------- */
+  function fromTearsheet(d) {
+    var ev = {}, lk = {}, ph = {};
+    (d.events || []).forEach(function (e) { ev[e.id] = e; });
+    (d.looks || []).forEach(function (l) { lk[l.id] = l; });
+    (d.photos || []).forEach(function (p) { ph[p.id] = p; });
+    function who(x) { return x && (x.name || x.handle) ? { name: x.name || '', handle: (x.handle || '').replace(/^@/, '') } : null; }
+    function uniq(list) { var seen = {}, out = []; list.forEach(function (x) { if (!x) return; var k = (x.handle || x.name).toLowerCase(); if (!seen[k]) { seen[k] = 1; out.push(x); } }); return out; }
+    function photoOut(p, look) {
+      return { id: p.id, src: p.src, look: look ? look.name : '', alt: p.alt, scale: p.shot_scale, pick: !!p.pick, order: p.order, cover: !!p.cover,
+               photographer: (p.photographer || p.credit) ? { name: p.photographer || '', handle: (p.credit || '').replace(/^@/, '') } : null };
+    }
+    function byOrder(a, b) {
+      var ao = a.order == null ? 1e9 : a.order, bo = b.order == null ? 1e9 : b.order;
+      if (ao !== bo) return ao - bo;
+      return (b.cover ? 1 : 0) - (a.cover ? 1 : 0);
+    }
+    // group looks into (event × kind) blocks; events arrive newest first, looks by event then number
+    var blocks = {}, order = [];
+    (d.looks || []).forEach(function (l) {
+      var kind = l.kind === 'shoot' ? 'shoot' : 'runway';
+      var key = l.event + '|' + kind;
+      if (!blocks[key]) { blocks[key] = { event: ev[l.event] || {}, kind: kind, looks: [] }; order.push(key); }
+      blocks[key].looks.push(l);
+    });
+    var evIndex = {}; (d.events || []).forEach(function (e, i) { evIndex[e.id] = i; });
+    order.sort(function (a, b) { return (evIndex[blocks[a].event.id] || 0) - (evIndex[blocks[b].event.id] || 0); });
+    var runway = [], shoots = [];
+    order.forEach(function (key) {
+      var b = blocks[key], e = b.event, photos = [], designers = [], photographers = [], ig = [];
+      b.looks.forEach(function (l) {
+        var c = l.credits || {};
+        designers.push(who(c.designer));
+        (c.photographers || []).forEach(function (x) { photographers.push(who(x)); });
+        if (l.instagram) ig.push(l.instagram);
+        var lp = (l.photos || []).map(function (id) { return ph[id]; }).filter(Boolean).map(function (p) { return photoOut(p, l); });
+        photos = photos.concat(lp.sort(byOrder));
+      });
+      var base = { id: key, date: e.date, label: e.label, instagram: ig, photos: photos,
+                   venue: e.venue && (e.venue.name || e.venue.handle) ? { name: e.venue.name || '@' + e.venue.handle, city: '' } : null,
+                   producers: uniq((e.producers || []).map(who)) };
+      if (b.kind === 'runway') {
+        base.show = e.name || e.label; base.designers = uniq(designers);
+        runway.push(base);
+      } else {
+        base.title = e.name || e.label;
+        base.kind = e.category === 'show' ? 'backstage' : '';
+        base.location = base.venue;
+        base.team = uniq(designers).map(function (x) { return { role: 'Designer', name: x.name, handle: x.handle }; })
+          .concat(uniq(photographers).map(function (x) { return { role: 'Photo', name: x.name, handle: x.handle }; }));
+        shoots.push(base);
+      }
+    });
+    // Home: picks first (by order), then look covers; hero prefers a full-length pick
+    var all = [];
+    shoots.concat(runway).forEach(function (b) { b.photos.forEach(function (p) { all.push(p); }); });
+    var picks = all.filter(function (p) { return p.pick; }).sort(byOrder);
+    var covers = all.filter(function (p) { return p.cover && !p.pick; });
+    var feat = picks.concat(covers);
+    var heroIdx = feat.findIndex(function (p) { return p.scale === 'full'; });
+    if (heroIdx > 0) feat.unshift(feat.splice(heroIdx, 1)[0]);
+    feat.forEach(function (p, i) { p.featured = i + 1; });
+    return { version: 2, runway: runway, shoots: shoots, compcard: d.compcard };
+  }
+
   /* ---------- render ---------- */
   function renderHome(d) {
     var all = [];
@@ -330,7 +398,7 @@
     if (!picks.length) { document.getElementById('selects-wrap').hidden = true; return; }
     picks.forEach(function (x) {
       var what = x.kind === 'shoot' ? (x.e.title || 'Shoot') : (x.e.show || 'Runway');
-      box.appendChild(frame(x.p, what, false, el('span', null, x.kind === 'shoot' ? 'Editorial' : 'Runway'), el('span', null, what)));
+      box.appendChild(frame(x.p, x.p.alt || what, false, el('span', null, x.kind === 'shoot' ? 'Shoot' : 'Runway'), el('span', null, what)));
     });
   }
 
@@ -355,7 +423,7 @@
       var ph = el('div', 'photos');
       (e.photos || []).forEach(function (p) {
         var by = person(p.photographer);
-        ph.appendChild(frame(p, (e.title || 'Shoot') + (p.look ? ', ' + p.look : ''), true, el('span', null, p.look || ''), by ? (function () { var w = el('span'); w.appendChild(document.createTextNode('Photo ')); w.appendChild(by); return w; })() : null));
+        ph.appendChild(frame(p, p.alt || ((e.title || 'Shoot') + (p.look ? ', ' + p.look : '')), true, el('span', null, p.look || ''), by ? (function () { var w = el('span'); w.appendChild(document.createTextNode('Photo ')); w.appendChild(by); return w; })() : null));
       });
       s.appendChild(ph);
       box.appendChild(s);
@@ -372,9 +440,9 @@
       meta.appendChild(el('div', 'label date', fmtDate(e.date, true)));
       var designers = people(e.designers);
       var title = designers ? designers.textContent : (e.designersText && e.designersText.join(', ')) || e.show || 'Show';
-      meta.appendChild(el('h3', 'display', title));
+      var h3 = el('h3', 'display'); if (designers) h3.appendChild(designers); else h3.textContent = title;
+      meta.appendChild(h3);
       var m = el('div', 'meta label');
-      if (designers) { var d1 = el('span'); d1.appendChild(designers); m.appendChild(d1); }
       if (e.show && e.show !== title) m.appendChild(el('span', null, e.show));
       if (e.venue && (e.venue.name || e.venue.city)) m.appendChild(el('span', null, [e.venue.name, e.venue.city].filter(Boolean).join(', ')));
       var pr = people(e.producers); if (pr) { var w = el('span'); w.appendChild(document.createTextNode('Produced by ')); w.appendChild(pr); m.appendChild(w); }
@@ -384,7 +452,7 @@
       var strip = el('div', 'strip');
       (e.photos || []).forEach(function (p) {
         var by = person(p.photographer);
-        strip.appendChild(frame(p, 'Runway, ' + title + (p.look ? ', ' + p.look : ''), false, el('span', null, p.look || ''), by));
+        strip.appendChild(frame(p, p.alt || ('Runway, ' + title + (p.look ? ', ' + p.look : '')), false, el('span', null, p.look || ''), by));
       });
       row.appendChild(strip);
       box.appendChild(row);
@@ -393,7 +461,8 @@
 
   function render(d) {
     if (!d) d = { runway: [], shoots: [] };
-    if (d.version !== 2) d = fromV1(d);
+    if (d.events || d.looks || d.photos) d = fromTearsheet(d);
+    else if (d.version !== 2) d = fromV1(d);
     renderHome(d); renderShoots(d.shoots); renderRunway(d.runway);
     if (d.compcard) { var cc = document.getElementById('compcard'); cc.href = d.compcard; cc.setAttribute('download', ''); cc.hidden = false; }
   }

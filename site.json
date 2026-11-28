@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "updated": "2026-11-28T17:40:28Z",
+  "runway": [
+    {
+      "id": "486c3500-a8f6-51f9-93bd-9331cbd6c91e",
+      "label": "S16 · L01",
+      "kicker": "SHOW 16",
+      "title": "TRANSFERS",
+      "credit": "@upcycledcentral · Nov '26",
+      "date": "2026-11-14",
+      "cover": "photos/runway/486c3500-a8f6-51f9-93bd-9331cbd6c91e.jpg",
+      "instagram": "https://www.instagram.com/p/DgGT8a9EoZ3/",
+      "accent": "#cf856d"
+    },
+    {
+      "id": "a01fc1ea-f650-5016-8395-32a6b88f1cf6",
+      "label": "S14 · L03",
+      "kicker": "SHOW 15",
+      "title": "AURUM",
+      "credit": "PHYLLIS EMELDA · Oct '26)",
+      "date": "2026-10-10",
+      "cover": "photos/runway/a01fc1ea-f650-5016-8395-32a6b88f1cf6.jpg",
+      "instagram": null,
+      "accent": "#ce9556"
+    },
+    {
+      "id": "13c4b0d9-d934-577c-9057-6496db8a8987",
+      "label": "S14 · L02",
+      "kicker": "SHOW 15",
+      "title": "Pink",
+      "credit": "@styled.by.og · Oct '26",
+      "date": "2026-10-10",
+      "cover": "photos/runway/13c4b0d9-d934-577c-9057-6496db8a8987.jpg",
+      "instagram": null,
+      "accent": "#c10860"
+    },
+    {
+      "id": "79961fc9-810b-51ba-9294-3a17afdbc599",
+      "label": "S12 · L03",
+      "kicker": "SHOW 12",
+      "title": "TANGERINE",
+      "credit": "@mariobpro · Sept '26",
+      "date": "2026-09-19",
+      "cover": "photos/runway/79961fc9-810b-51ba-9294-3a17afdbc599.jpg",
+      "instagram": null,
+      "accent": "#b58762"
+    },
+    {
+      "id": "5b469a31-b811-5783-bad6-97e152841511",
+      "label": "S12 · L01",
+      "kicker": "SHOW 12",
+      "title": "dragon",
+      "credit": "@cartagenastyle2025 · Sept '26",
+      "date": "2026-09-19",
+      "cover": "photos/runway/5b469a31-b811-5783-bad6-97e152841511.jpg",
+      "instagram": null,
+      "accent": "#a06e4d"
+    },
+    {
+      "id": "4f34562c-f6c7-548b-af94-17df688db8ca",
+      "label": "S10 · L01",
+      "kicker": "SHOW 10",
+      "title": "EMBER",
+      "credit": "@mariobpro · July '26",
+      "date": "2026-07-11",
+      "cover": "photos/runway/4f34562c-f6c7-548b-af94-17df688db8ca.jpg",
+      "instagram": "https://www.instagram.com/p/DbI1v3XlOvJ/",
+      "accent": "#4f3e36"
+    },
+    {
+      "id": "a29be400-fee8-5bb6-8663-0794e482805b",
+      "label": "S09 · L03",
+      "kicker": "SHOW 09",
+      "title": "NEON",
+      "credit": "@mariobpro · July '26",
+      "date": "2026-07-02",
+      "cover": "photos/runway/a29be400-fee8-5bb6-8663-0794e482805b.jpg",
+      "instagram": null,
+      "accent": "#a7c12d"
+    }
+  ],
+  "portfolio": []
+}

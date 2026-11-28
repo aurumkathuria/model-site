@@ -1,84 +1,276 @@
 {
-  "version": 1,
-  "updated": "2026-11-28T17:40:28Z",
-  "runway": [
+  "version": 2,
+  "updated": "2026-11-28T18:48:30Z",
+  "events": [
     {
-      "id": "486c3500-a8f6-51f9-93bd-9331cbd6c91e",
-      "label": "S16 · L01",
-      "kicker": "SHOW 16",
-      "title": "TRANSFERS",
-      "credit": "@upcycledcentral · Nov '26",
+      "id": "63abe29f-2aff-533c-9b8b-1691e4707216",
+      "number": 16,
+      "label": "Show 16",
+      "category": "show",
+      "name": "Altar of Fashion",
       "date": "2026-11-14",
-      "cover": "photos/runway/486c3500-a8f6-51f9-93bd-9331cbd6c91e.jpg",
-      "instagram": "https://www.instagram.com/p/DgGT8a9EoZ3/",
-      "accent": "#cf856d"
-    },
-    {
-      "id": "a01fc1ea-f650-5016-8395-32a6b88f1cf6",
-      "label": "S14 · L03",
-      "kicker": "SHOW 15",
-      "title": "AURUM",
-      "credit": "PHYLLIS EMELDA · Oct '26)",
-      "date": "2026-10-10",
-      "cover": "photos/runway/a01fc1ea-f650-5016-8395-32a6b88f1cf6.jpg",
-      "instagram": null,
-      "accent": "#ce9556"
-    },
-    {
-      "id": "13c4b0d9-d934-577c-9057-6496db8a8987",
-      "label": "S14 · L02",
-      "kicker": "SHOW 15",
-      "title": "Pink",
-      "credit": "@styled.by.og · Oct '26",
-      "date": "2026-10-10",
-      "cover": "photos/runway/13c4b0d9-d934-577c-9057-6496db8a8987.jpg",
-      "instagram": null,
-      "accent": "#c10860"
-    },
-    {
-      "id": "79961fc9-810b-51ba-9294-3a17afdbc599",
-      "label": "S12 · L03",
-      "kicker": "SHOW 12",
-      "title": "TANGERINE",
-      "credit": "@mariobpro · Sept '26",
-      "date": "2026-09-19",
-      "cover": "photos/runway/79961fc9-810b-51ba-9294-3a17afdbc599.jpg",
-      "instagram": null,
-      "accent": "#b58762"
-    },
-    {
-      "id": "5b469a31-b811-5783-bad6-97e152841511",
-      "label": "S12 · L01",
-      "kicker": "SHOW 12",
-      "title": "dragon",
-      "credit": "@cartagenastyle2025 · Sept '26",
-      "date": "2026-09-19",
-      "cover": "photos/runway/5b469a31-b811-5783-bad6-97e152841511.jpg",
-      "instagram": null,
-      "accent": "#a06e4d"
-    },
-    {
-      "id": "4f34562c-f6c7-548b-af94-17df688db8ca",
-      "label": "S10 · L01",
-      "kicker": "SHOW 10",
-      "title": "EMBER",
-      "credit": "@mariobpro · July '26",
-      "date": "2026-07-11",
-      "cover": "photos/runway/4f34562c-f6c7-548b-af94-17df688db8ca.jpg",
-      "instagram": "https://www.instagram.com/p/DbI1v3XlOvJ/",
-      "accent": "#4f3e36"
-    },
-    {
-      "id": "a29be400-fee8-5bb6-8663-0794e482805b",
-      "label": "S09 · L03",
-      "kicker": "SHOW 09",
-      "title": "NEON",
-      "credit": "@mariobpro · July '26",
-      "date": "2026-07-02",
-      "cover": "photos/runway/a29be400-fee8-5bb6-8663-0794e482805b.jpg",
-      "instagram": null,
-      "accent": "#a7c12d"
+      "venue": {
+        "handle": "saintjosephsartsfoundation",
+        "name": "saintjosephsartsfoundation"
+      },
+      "producers": [
+        {
+          "handle": "decenteredarts",
+          "name": "decenteredarts"
+        }
+      ]
     }
   ],
-  "portfolio": []
+  "looks": [
+    {
+      "id": "486c3500-a8f6-51f9-93bd-9331cbd6c91e",
+      "event": "63abe29f-2aff-533c-9b8b-1691e4707216",
+      "number": "L01",
+      "label": "S16 · L01",
+      "name": "TRANSFERS",
+      "kind": "runway",
+      "on": true,
+      "credits": {
+        "designer": {
+          "handle": "upcycledcentral",
+          "name": "upcycledcentral"
+        },
+        "photographers": [
+          {
+            "handle": "denalex.fx",
+            "name": "denalex.fx"
+          },
+          {
+            "handle": "liveloveshoot",
+            "name": "liveloveshoot"
+          }
+        ],
+        "producers": [
+          {
+            "handle": "decenteredarts",
+            "name": "decenteredarts"
+          }
+        ],
+        "venue": {
+          "handle": "saintjosephsartsfoundation",
+          "name": "saintjosephsartsfoundation"
+        }
+      },
+      "palette": [
+        "#060504",
+        "#4c2416",
+        "#6e3320",
+        "#9d543f",
+        "#cf856d"
+      ],
+      "accent": "#cf856d",
+      "instagram": "https://www.instagram.com/p/DgGT8a9EoZ3/",
+      "posted": true,
+      "cover_photo": "d9285447-5c34-5350-b817-838423465364",
+      "photos": [
+        "64ecf174-70e4-5538-952f-65bdb0e04a60",
+        "1385ec77-2bc1-55e0-b40a-85ba63e4eabe",
+        "73449eb5-0831-55c2-95b9-ab5f8f56396c",
+        "d9285447-5c34-5350-b817-838423465364",
+        "b907ad00-f3ba-5550-b562-b6845be96cbe",
+        "94cff668-60e0-5e3c-b010-e48a90c2f4f7",
+        "1385ec77-2bc1-55e0-b40a-85ba63e4eabe",
+        "73449eb5-0831-55c2-95b9-ab5f8f56396c",
+        "d9285447-5c34-5350-b817-838423465364",
+        "b907ad00-f3ba-5550-b562-b6845be96cbe"
+      ]
+    }
+  ],
+  "photos": [
+    {
+      "id": "64ecf174-70e4-5538-952f-65bdb0e04a60",
+      "src": "photos/64ecf174-70e4-5538-952f-65bdb0e04a60.jpg",
+      "look": "486c3500-a8f6-51f9-93bd-9331cbd6c91e",
+      "event": "63abe29f-2aff-533c-9b8b-1691e4707216",
+      "kind": "runway",
+      "grade": "A",
+      "pick": false,
+      "shot_scale": "full",
+      "shot_type": null,
+      "shot_date": "2026-11-14",
+      "photographer": "denalex.fx",
+      "credit": "@denalex.fx",
+      "cover": false,
+      "edited": false,
+      "alt": "TRANSFERS, Show 16",
+      "w": 1707,
+      "h": 2560
+    },
+    {
+      "id": "1385ec77-2bc1-55e0-b40a-85ba63e4eabe",
+      "src": "photos/1385ec77-2bc1-55e0-b40a-85ba63e4eabe.jpg",
+      "look": "486c3500-a8f6-51f9-93bd-9331cbd6c91e",
+      "event": "63abe29f-2aff-533c-9b8b-1691e4707216",
+      "kind": "runway",
+      "grade": "A",
+      "pick": false,
+      "shot_scale": "portrait",
+      "shot_type": null,
+      "shot_date": "2026-11-14",
+      "photographer": "denalex.fx",
+      "credit": "@denalex.fx",
+      "cover": false,
+      "edited": false,
+      "alt": "TRANSFERS, Show 16",
+      "w": 1707,
+      "h": 2560
+    },
+    {
+      "id": "73449eb5-0831-55c2-95b9-ab5f8f56396c",
+      "src": "photos/73449eb5-0831-55c2-95b9-ab5f8f56396c.jpg",
+      "look": "486c3500-a8f6-51f9-93bd-9331cbd6c91e",
+      "event": "63abe29f-2aff-533c-9b8b-1691e4707216",
+      "kind": "runway",
+      "grade": "A",
+      "pick": false,
+      "shot_scale": "portrait",
+      "shot_type": null,
+      "shot_date": "2026-11-14",
+      "photographer": "denalex.fx",
+      "credit": "@denalex.fx",
+      "cover": false,
+      "edited": false,
+      "alt": "TRANSFERS, Show 16",
+      "w": 1706,
+      "h": 2560
+    },
+    {
+      "id": "d9285447-5c34-5350-b817-838423465364",
+      "src": "photos/d9285447-5c34-5350-b817-838423465364.jpg",
+      "look": "486c3500-a8f6-51f9-93bd-9331cbd6c91e",
+      "event": "63abe29f-2aff-533c-9b8b-1691e4707216",
+      "kind": "runway",
+      "grade": "A",
+      "pick": false,
+      "shot_scale": "portrait",
+      "shot_type": null,
+      "shot_date": "2026-11-14",
+      "photographer": "denalex.fx",
+      "credit": "@denalex.fx",
+      "cover": true,
+      "edited": false,
+      "alt": "TRANSFERS, Show 16",
+      "w": 1707,
+      "h": 2560
+    },
+    {
+      "id": "b907ad00-f3ba-5550-b562-b6845be96cbe",
+      "src": "photos/b907ad00-f3ba-5550-b562-b6845be96cbe.jpg",
+      "look": "486c3500-a8f6-51f9-93bd-9331cbd6c91e",
+      "event": "63abe29f-2aff-533c-9b8b-1691e4707216",
+      "kind": "runway",
+      "grade": "A",
+      "pick": false,
+      "shot_scale": "portrait",
+      "shot_type": null,
+      "shot_date": "2026-11-14",
+      "photographer": "denalex.fx",
+      "credit": "@denalex.fx",
+      "cover": false,
+      "edited": false,
+      "alt": "TRANSFERS, Show 16",
+      "w": 1707,
+      "h": 2560
+    },
+    {
+      "id": "94cff668-60e0-5e3c-b010-e48a90c2f4f7",
+      "src": "photos/94cff668-60e0-5e3c-b010-e48a90c2f4f7.jpg",
+      "look": "486c3500-a8f6-51f9-93bd-9331cbd6c91e",
+      "event": "63abe29f-2aff-533c-9b8b-1691e4707216",
+      "kind": "runway",
+      "grade": "A",
+      "pick": false,
+      "shot_scale": "full",
+      "shot_type": null,
+      "shot_date": "2026-11-14",
+      "photographer": "liveloveshoot",
+      "credit": "@liveloveshoot",
+      "cover": false,
+      "edited": false,
+      "alt": "TRANSFERS, Show 16",
+      "w": 1707,
+      "h": 2560
+    },
+    {
+      "id": "1385ec77-2bc1-55e0-b40a-85ba63e4eabe",
+      "src": "photos/1385ec77-2bc1-55e0-b40a-85ba63e4eabe.jpg",
+      "look": "486c3500-a8f6-51f9-93bd-9331cbd6c91e",
+      "event": "63abe29f-2aff-533c-9b8b-1691e4707216",
+      "kind": "runway",
+      "grade": "B",
+      "pick": false,
+      "shot_scale": "portrait",
+      "shot_type": null,
+      "shot_date": "2026-11-14",
+      "photographer": "denalex.fx",
+      "credit": "@denalex.fx",
+      "cover": false,
+      "edited": false,
+      "alt": "TRANSFERS, Show 16",
+      "w": 1707,
+      "h": 2560
+    },
+    {
+      "id": "73449eb5-0831-55c2-95b9-ab5f8f56396c",
+      "src": "photos/73449eb5-0831-55c2-95b9-ab5f8f56396c.jpg",
+      "look": "486c3500-a8f6-51f9-93bd-9331cbd6c91e",
+      "event": "63abe29f-2aff-533c-9b8b-1691e4707216",
+      "kind": "runway",
+      "grade": "B",
+      "pick": false,
+      "shot_scale": "portrait",
+      "shot_type": null,
+      "shot_date": "2026-11-14",
+      "photographer": "denalex.fx",
+      "credit": "@denalex.fx",
+      "cover": false,
+      "edited": false,
+      "alt": "TRANSFERS, Show 16",
+      "w": 1706,
+      "h": 2560
+    },
+    {
+      "id": "d9285447-5c34-5350-b817-838423465364",
+      "src": "photos/d9285447-5c34-5350-b817-838423465364.jpg",
+      "look": "486c3500-a8f6-51f9-93bd-9331cbd6c91e",
+      "event": "63abe29f-2aff-533c-9b8b-1691e4707216",
+      "kind": "runway",
+      "grade": "B",
+      "pick": false,
+      "shot_scale": "portrait",
+      "shot_type": null,
+      "shot_date": "2026-11-14",
+      "photographer": "denalex.fx",
+      "credit": "@denalex.fx",
+      "cover": true,
+      "edited": false,
+      "alt": "TRANSFERS, Show 16",
+      "w": 1707,
+      "h": 2560
+    },
+    {
+      "id": "b907ad00-f3ba-5550-b562-b6845be96cbe",
+      "src": "photos/b907ad00-f3ba-5550-b562-b6845be96cbe.jpg",
+      "look": "486c3500-a8f6-51f9-93bd-9331cbd6c91e",
+      "event": "63abe29f-2aff-533c-9b8b-1691e4707216",
+      "kind": "runway",
+      "grade": "C",
+      "pick": false,
+      "shot_scale": "portrait",
+      "shot_type": null,
+      "shot_date": "2026-11-14",
+      "photographer": "denalex.fx",
+      "credit": "@denalex.fx",
+      "cover": false,
+      "edited": false,
+      "alt": "TRANSFERS, Show 16",
+      "w": 1707,
+      "h": 2560
+    }
+  ]
 }

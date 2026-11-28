@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurum Kathuria · Model</title>
+<meta name="description" content="Aurum Kathuria, model based in San Francisco. Digitals, portfolio, runway and booking contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ecebee;
+    --paper: #f6f5f7;
+    --ink: #111111;
+    --muted: #55545a;
+    --line: #d3d2d8;
+    --tile: #dddce1;
+    --serif: "Lora", Georgia, serif;
+    --sans: "DM Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--serif); line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
+  a { color: inherit; }
+
+  /* Top strip */
+  .strip { background: #fff; text-align: center; font-size: 12px; padding: 9px 16px; letter-spacing: .02em; }
+  .strip a { text-decoration: underline; text-underline-offset: 2px; }
+
+  /* Menu */
+  .bar { position: sticky; top: 0; z-index: 20; display: flex; justify-content: flex-end; padding: 8px 12px; background: var(--bg); }
+  .menu-open .bar { background: transparent; }
+  .menu-btn { width: 40px; height: 40px; border: 0; background: transparent; cursor: pointer; display: grid; place-content: center; gap: 6px; }
+  .menu-btn span { display: block; width: 24px; height: 1.5px; background: var(--ink); transition: transform .25s, opacity .25s; }
+  .menu-open .menu-btn span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+  .menu-open .menu-btn span:nth-child(2) { opacity: 0; }
+  .menu-open .menu-btn span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+  nav.menu { position: fixed; inset: 0; z-index: 10; background: var(--paper); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .menu-open nav.menu { opacity: 1; pointer-events: auto; }
+  nav.menu a { font-size: 28px; text-decoration: none; }
+  nav.menu a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+
+  main { flex: 1; width: 100%; max-width: 980px; margin: 0 auto; padding: 8px 22px 48px; }
+  section[data-page] { display: none; }
+  section[data-page].active { display: block; animation: fade .35s ease; }
+  .no-js section[data-page] { display: block; margin-bottom: 96px; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  h1, h2 { font-weight: 400; }
+  .page-title { font-size: 34px; text-align: center; margin-bottom: 28px; }
+
+  /* Home */
+  .home { max-width: 320px; margin: 0 auto; }
+  .home h1 { font-size: 34px; line-height: 1.15; margin-bottom: 18px; }
+  .home .role { font-size: 34px; text-align: right; letter-spacing: .02em; margin: 14px 0 22px; }
+  .home p { text-align: center; color: var(--muted); font-size: 15px; }
+  .home p + p { margin-top: 6px; }
+  .buttons { display: grid; gap: 14px; margin-top: 30px; }
+  .btn { display: block; background: var(--ink); color: #fff; text-align: center; text-decoration: none; font-family: var(--sans); font-weight: 700; font-size: 13px; letter-spacing: .04em; padding: 15px 18px; transition: background .2s; }
+  .btn:hover, .btn:focus-visible { background: #333; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: #fff; }
+
+  /* Photos: show the picture if the file exists, otherwise a quiet placeholder */
+  .ph { position: relative; background: var(--tile); aspect-ratio: 2 / 3; overflow: hidden; }
+  .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ph.missing img { display: none; }
+  .ph.missing::after { content: attr(data-label); position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--sans); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8d8c93; }
+  figcaption { font-family: var(--sans); font-size: 12px; color: var(--muted); margin-top: 8px; letter-spacing: .02em; }
+
+  /* Digitals */
+  .card { text-align: center; margin-bottom: 26px; }
+  .card strong { display: block; font-family: var(--sans); letter-spacing: .12em; font-size: 14px; }
+  .card span { color: var(--muted); font-size: 15px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 36px; max-width: 360px; margin: 0 auto 40px; font-size: 15px; }
+  .stats div { white-space: nowrap; }
+  .stats div:nth-child(odd) { text-align: right; }
+  .stats b { font-family: var(--sans); font-weight: 700; font-size: 14px; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 720px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+  .grid.three { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (min-width: 720px) { .grid.three { gap: 18px; } }
+  .grid.digitals { max-width: 720px; margin: 0 auto; }
+  .next { display: block; text-align: center; margin-top: 36px; font-family: var(--sans); font-size: 14px; text-underline-offset: 3px; }
+
+  /* Runway */
+  .show { margin-bottom: 44px; }
+  .show h2 { font-size: 22px; }
+  .show .meta { font-family: var(--sans); font-size: 13px; color: var(--muted); margin: 2px 0 14px; }
+
+  /* Contact */
+  .contact { max-width: 340px; margin: 0 auto; text-align: center; }
+  .contact p { color: var(--muted); font-size: 15px; margin-bottom: 26px; }
+
+  footer { text-align: center; font-family: var(--sans); font-size: 12px; color: var(--muted); padding: 26px 16px 32px; }
+  footer a { text-underline-offset: 2px; }
+</style>
+</head>
+<body class="no-js">
+
+<div class="strip">Aurum Kathuria | <a href="https://www.instagram.com/whoa_aurum/" target="_blank" rel="noopener">@whoa_aurum</a></div>
+
+<div class="bar"><button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div>
+<nav class="menu" id="menu">
+  <a href="#home">Home</a>
+  <a href="#digitals">Digitals</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#runway">Runway</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+
+  <!-- HOME -->
+  <section data-page="home" id="home">
+    <div class="home">
+      <h1>Aurum Kathuria</h1>
+      <div class="ph" data-label="Cover photo"><img src="photos/cover.jpg" alt="Aurum Kathuria"></div>
+      <div class="role">MODEL</div>
+      <p>Based in San Francisco, California</p>
+      <p>Runway · Editorial · Commercial</p>
+      <div class="buttons">
+        <a class="btn" href="#digitals">View Digitals</a>
+        <a class="btn" href="#portfolio">View Portfolio</a>
+        <a class="btn" href="#runway">View Runway</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIGITALS -->
+  <section data-page="digitals" id="digitals">
+    <h2 class="page-title">Digitals</h2>
+    <div class="card"><strong>AURUM KATHURIA</strong><span>San Francisco, CA</span></div>
+    <div class="stats">
+      <div><b>Height</b> · 5'11"</div>      <div><b>Suit</b> · 36L</div>
+      <div><b>Chest</b> · 36"</div>         <div><b>Inseam</b> · 33"</div>
+      <div><b>Waist</b> · 29"</div>         <div><b>Shoe</b> · 10.5 US</div>
+      <div><b>Hips</b> · 31"</div>          <div><b>Hair</b> · Black</div>
+      <div></div>                           <div><b>Eyes</b> · Brown</div>
+    </div>
+    <div class="grid three digitals">
+      <div class="ph" data-label="Front"><img src="photos/digital-1.jpg" alt="Digital, front"></div>
+      <div class="ph" data-label="Profile"><img src="photos/digital-2.jpg" alt="Digital, profile"></div>
+      <div class="ph" data-label="Full length"><img src="photos/digital-3.jpg" alt="Digital, full length"></div>
+    </div>
+    <a class="next" href="#portfolio">View Portfolio →</a>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section data-page="portfolio" id="portfolio">
+    <h2 class="page-title">Portfolio</h2>
+    <div class="grid">
+      <div class="ph" data-label="Photo"><img src="photos/portfolio-1.jpg" alt=""></div>
+      <div class="ph" data-label="Photo"><img src="photos/portfolio-2.jpg" alt=""></div>
+      <div class="ph" data-label="Photo"><img src="photos/portfolio-3.jpg" alt=""></div>
+      <div class="ph" data-label="Photo"><img src="photos/portfolio-4.jpg" alt=""></div>
+      <div class="ph" data-label="Photo"><img src="photos/portfolio-5.jpg" alt=""></div>
+      <div class="ph" data-label="Photo"><img src="photos/portfolio-6.jpg" alt=""></div>
+    </div>
+    <a class="next" href="#runway">View Runway →</a>
+  </section>
+
+  <!-- RUNWAY -->
+  <section data-page="runway" id="runway">
+    <h2 class="page-title">Runway</h2>
+    <div class="show">
+      <h2>Mario B · 2026 Birthday Show</h2>
+      <div class="meta">African American Art &amp; Culture Complex, San Francisco · July 11, 2026</div>
+      <div class="grid three">
+        <div class="ph" data-label="Look"><img src="photos/runway-1.jpg" alt="Runway look, Mario B 2026 Birthday Show"></div>
+        <div class="ph" data-label="Look"><img src="photos/runway-2.jpg" alt="Runway look, Mario B 2026 Birthday Show"></div>
+        <div class="ph" data-label="Look"><img src="photos/runway-3.jpg" alt="Runway look, Mario B 2026 Birthday Show"></div>
+      </div>
+    </div>
+    <a class="next" href="#contact">Contact →</a>
+  </section>
+
+  <!-- CONTACT -->
+  <section data-page="contact" id="contact">
+    <h2 class="page-title">Contact</h2>
+    <div class="contact">
+      <p>For bookings, shoots and collaborations, reach out on Instagram.</p>
+      <div class="buttons">
+        <a class="btn" href="https://ig.me/m/whoa_aurum" target="_blank" rel="noopener">Message on Instagram</a>
+        <a class="btn ghost" href="https://www.instagram.com/whoa_aurum/" target="_blank" rel="noopener">@whoa_aurum</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer><a href="https://www.instagram.com/whoa_aurum/" target="_blank" rel="noopener">@whoa_aurum</a> · © <span id="yr">2026</span> Aurum Kathuria</footer>
+
+<script>
+  document.body.classList.remove('no-js');
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Placeholder for any photo file that isn't uploaded yet
+  document.querySelectorAll('.ph img').forEach(function (img) {
+    function miss() { img.parentElement.classList.add('missing'); }
+    if (img.complete && img.naturalWidth === 0) miss();
+    img.addEventListener('error', miss);
+  });
+
+  // Menu
+  var btn = document.querySelector('.menu-btn');
+  function setMenu(open) {
+    document.body.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  btn.addEventListener('click', function () { setMenu(!document.body.classList.contains('menu-open')); });
+
+  // One page at a time, driven by the URL hash
+  var pages = ['home', 'digitals', 'portfolio', 'runway', 'contact'];
+  function show() {
+    var id = location.hash.replace('#', '');
+    if (pages.indexOf(id) === -1) id = 'home';
+    document.querySelectorAll('section[data-page]').forEach(function (s) {
+      s.classList.toggle('active', s.dataset.page === id);
+    });
+    document.querySelectorAll('nav.menu a').forEach(function (a) {
+      if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    var titles = { home: 'Aurum Kathuria · Model', digitals: 'Digitals · Aurum Kathuria', portfolio: 'Portfolio · Aurum Kathuria', runway: 'Runway · Aurum Kathuria', contact: 'Contact · Aurum Kathuria' };
+    document.title = titles[id];
+    setMenu(false);
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', show);
+  show();
+</script>
+</body>
+</html>

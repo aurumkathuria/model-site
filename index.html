@@ -142,6 +142,7 @@
   .pref { color: var(--ember); margin: 0 0 8px; }
   .contact .btns { display: grid; gap: 10px; }
   .contact .btn { display: flex; }
+  .dm-note { margin-top: 14px; color: var(--ember); letter-spacing: .12em; }
 
   .empty { color: var(--dim); padding: 18px 0; }
   footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 18px; border-top: 1px solid var(--rule); color: var(--dim); }
@@ -238,9 +239,10 @@
       <p>Bookings, shoots and collaborations. Based in San Francisco. Instagram DMs are the fastest way to reach me.</p>
       <div class="label pref">Preferred</div>
       <div class="btns">
-        <a class="btn solid label" href="https://ig.me/m/whoa_aurum" target="_blank" rel="noopener"><span>Message on Instagram</span><span>→</span></a>
+        <a class="btn solid label" id="dm" href="https://ig.me/m/whoa_aurum?text=Hi%20Aurum%21%20I%20found%20your%20portfolio%20on%20model.auru.mk%20and%20I%27d%20love%20to%20talk%20about%20working%20together%20on%20" target="_blank" rel="noopener"><span>Message on Instagram</span><span>→</span></a>
         <a class="btn label" href="https://www.instagram.com/whoa_aurum/" target="_blank" rel="noopener"><span>@whoa_aurum</span><span>↗</span></a>
       </div>
+      <p class="label dm-note" id="dm-note" hidden>Opening Instagram. If the message box is empty, paste: the intro is copied.</p>
     </div>
   </section>
 
@@ -482,6 +484,12 @@
     .then(function (r) { return r.ok ? r.json() : null; })
     .catch(function () { return null; })
     .then(render);
+
+  /* Instagram DM: pre-filled via ?text=, and copied to the clipboard as a backup */
+  document.getElementById('dm').addEventListener('click', function () {
+    var msg = new URL(this.href).searchParams.get('text') || '';
+    if (navigator.clipboard && msg) navigator.clipboard.writeText(msg).then(function () { document.getElementById('dm-note').hidden = false; }).catch(function () {});
+  });
 
   /* ---------- menu + pages ---------- */
   var btn = document.querySelector('.menu-btn');

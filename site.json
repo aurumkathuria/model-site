@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-11-28T18:48:30Z",
+  "updated": "2026-11-28T18:54:28Z",
   "events": [
     {
       "id": "63abe29f-2aff-533c-9b8b-1691e4707216",
@@ -19,6 +19,63 @@
           "name": "decenteredarts"
         }
       ]
+    },
+    {
+      "id": "5236b18e-0319-5f40-8fea-f875a8994d88",
+      "number": 14,
+      "label": "Show 14",
+      "category": "show",
+      "name": "ÉLITE : LE MODE LUXE",
+      "date": "2026-10-10",
+      "venue": {
+        "handle": "pressclubsf",
+        "name": "pressclubsf"
+      },
+      "producers": [
+        {
+          "handle": "sanfranciscofashionweek",
+          "name": "sanfranciscofashionweek"
+        }
+      ]
+    },
+    {
+      "id": "9aeb6e54-f5fa-5737-98fd-bf2e43067aef",
+      "number": 12,
+      "label": "Show 12",
+      "category": "show",
+      "name": "Fashion Forward SF",
+      "date": "2026-09-19",
+      "venue": {
+        "handle": "aaaculturecomplex",
+        "name": "aaaculturecomplex"
+      },
+      "producers": []
+    },
+    {
+      "id": "420847fe-8618-58b8-8892-fbf70afe658c",
+      "number": 10,
+      "label": "Show 10",
+      "category": "show",
+      "name": "Mario B Birthday Show",
+      "date": "2026-07-11",
+      "venue": {
+        "handle": "aaaculturecomplex",
+        "name": "aaaculturecomplex"
+      },
+      "producers": []
+    },
+    {
+      "id": "735c1355-ba43-5ab4-8512-815f6ecf6a18",
+      "number": 9,
+      "label": "Show 9",
+      "category": "show",
+      "name": "Downtown First Thursdays -- July 2026",
+      "date": "2026-07-02",
+      "venue": {
+        "handle": "dftsanfrancisco",
+        "name": "dftsanfrancisco"
+      },
+      "producers": []
     }
   ],
   "looks": [
@@ -73,11 +130,337 @@
         "73449eb5-0831-55c2-95b9-ab5f8f56396c",
         "d9285447-5c34-5350-b817-838423465364",
         "b907ad00-f3ba-5550-b562-b6845be96cbe",
-        "94cff668-60e0-5e3c-b010-e48a90c2f4f7",
-        "1385ec77-2bc1-55e0-b40a-85ba63e4eabe",
-        "73449eb5-0831-55c2-95b9-ab5f8f56396c",
-        "d9285447-5c34-5350-b817-838423465364",
-        "b907ad00-f3ba-5550-b562-b6845be96cbe"
+        "94cff668-60e0-5e3c-b010-e48a90c2f4f7"
+      ]
+    },
+    {
+      "id": "13c4b0d9-d934-577c-9057-6496db8a8987",
+      "event": "5236b18e-0319-5f40-8fea-f875a8994d88",
+      "number": "L02",
+      "label": "S14 · L02",
+      "name": "Pink",
+      "kind": "runway",
+      "on": true,
+      "credits": {
+        "designer": {
+          "handle": "styled.by.og",
+          "name": "styled.by.og"
+        },
+        "photographers": [
+          {
+            "handle": "apontevisuals",
+            "name": "apontevisuals"
+          },
+          {
+            "handle": "m2.ohh",
+            "name": "m2.ohh"
+          },
+          {
+            "handle": "dltabrzmediaphotography",
+            "name": "dltabrzmediaphotography"
+          },
+          {
+            "handle": "alex.gueret01",
+            "name": "Alex Gueret"
+          },
+          {
+            "handle": "michaelhruska3141",
+            "name": "michaelhruska3141"
+          },
+          {
+            "handle": "throughmylensmx",
+            "name": "throughmylensmx"
+          }
+        ],
+        "producers": [
+          {
+            "handle": "sanfranciscofashionweek",
+            "name": "sanfranciscofashionweek"
+          }
+        ],
+        "venue": {
+          "handle": "pressclubsf",
+          "name": "pressclubsf"
+        }
+      },
+      "palette": [
+        "#110a0c",
+        "#541929",
+        "#a10a5b",
+        "#c10860",
+        "#e3ba89"
+      ],
+      "accent": "#c10860",
+      "instagram": null,
+      "posted": false,
+      "cover_photo": "74af0999-eb43-5b98-9265-0720860d6b43",
+      "photos": [
+        "a47f761f-9358-593d-a0d0-9707396959ce",
+        "3a9374d6-1a1e-5f0b-b1f0-225ea34f0ca1",
+        "d3e18729-daa2-52cd-b458-071ef03e95cc",
+        "082a202f-7690-5fe3-994d-d363771f3fde",
+        "74af0999-eb43-5b98-9265-0720860d6b43"
+      ]
+    },
+    {
+      "id": "a01fc1ea-f650-5016-8395-32a6b88f1cf6",
+      "event": "5236b18e-0319-5f40-8fea-f875a8994d88",
+      "number": "L03",
+      "label": "S14 · L03",
+      "name": "AURUM",
+      "kind": "runway",
+      "on": true,
+      "credits": {
+        "designer": {
+          "name": "Phyllis Emelda"
+        },
+        "photographers": [
+          {
+            "handle": "m2.ohh",
+            "name": "m2.ohh"
+          },
+          {
+            "handle": "alex.gueret01",
+            "name": "Alex Gueret"
+          },
+          {
+            "handle": "dltabrzmediaphotography",
+            "name": "dltabrzmediaphotography"
+          },
+          {
+            "handle": "apontevisuals",
+            "name": "apontevisuals"
+          },
+          {
+            "handle": "mexicaurbano",
+            "name": "mexicaurbano"
+          },
+          {
+            "handle": "throughmylensmx",
+            "name": "throughmylensmx"
+          },
+          {
+            "handle": "michaelhruska3141",
+            "name": "michaelhruska3141"
+          }
+        ],
+        "producers": [
+          {
+            "handle": "sanfranciscofashionweek",
+            "name": "sanfranciscofashionweek"
+          }
+        ],
+        "venue": {
+          "handle": "pressclubsf",
+          "name": "pressclubsf"
+        }
+      },
+      "palette": [
+        "#291c14",
+        "#986034",
+        "#b77d48",
+        "#ce9556",
+        "#deaa69"
+      ],
+      "accent": "#ce9556",
+      "instagram": null,
+      "posted": false,
+      "cover_photo": "94d7e745-8179-5ef6-926f-171d446af29a",
+      "photos": [
+        "bdd9f6ff-fd0d-5ee6-8708-67d0d98bf2ba",
+        "7c6eecce-ff03-5f17-a761-1dd1ed1d3c25",
+        "833b861c-1195-5863-92bd-bc57e6a5c89d",
+        "94d7e745-8179-5ef6-926f-171d446af29a",
+        "875e2e03-bbf2-5c78-a384-80ac1514f857",
+        "d765e78d-db0d-52fb-b8c5-2b875f5db1dc"
+      ]
+    },
+    {
+      "id": "5b469a31-b811-5783-bad6-97e152841511",
+      "event": "9aeb6e54-f5fa-5737-98fd-bf2e43067aef",
+      "number": "L01",
+      "label": "S12 · L01",
+      "name": "dragon",
+      "kind": "runway",
+      "on": true,
+      "credits": {
+        "designer": {
+          "handle": "cartagenastyle2025",
+          "name": "cartagenastyle2025"
+        },
+        "photographers": [
+          {
+            "handle": "victorhong.studio",
+            "name": "Victor Hong"
+          },
+          {
+            "handle": "captures.lux",
+            "name": "Wilson Lux"
+          },
+          {
+            "handle": "lastnameblinks",
+            "name": "Dontae Blinks"
+          }
+        ],
+        "producers": [],
+        "venue": {
+          "handle": "aaaculturecomplex",
+          "name": "aaaculturecomplex"
+        }
+      },
+      "palette": [
+        "#000000",
+        "#211a17",
+        "#a06e4d",
+        "#d4a88c",
+        "#ded4d3"
+      ],
+      "accent": "#a06e4d",
+      "instagram": null,
+      "posted": false,
+      "cover_photo": "c0af1ea7-fa87-5010-a326-5d7c3abeb082",
+      "photos": [
+        "c0af1ea7-fa87-5010-a326-5d7c3abeb082",
+        "e7e1fb0e-5a9e-5a40-9888-de74de415148",
+        "83890306-0c5d-541d-b2cd-a767831cc5cc",
+        "e632b7f6-5b84-576c-83ab-c0d57b52824f",
+        "b27d1876-6d85-5736-8663-be6d62a223c3"
+      ]
+    },
+    {
+      "id": "79961fc9-810b-51ba-9294-3a17afdbc599",
+      "event": "9aeb6e54-f5fa-5737-98fd-bf2e43067aef",
+      "number": "L03",
+      "label": "S12 · L03",
+      "name": "TANGERINE",
+      "kind": "runway",
+      "on": true,
+      "credits": {
+        "designer": {
+          "handle": "mariobpro",
+          "name": "mariobpro"
+        },
+        "photographers": [
+          {
+            "handle": "captures.lux",
+            "name": "Wilson Lux"
+          },
+          {
+            "handle": "victorhong.studio",
+            "name": "Victor Hong"
+          },
+          {
+            "handle": "lastnameblinks",
+            "name": "Dontae Blinks"
+          }
+        ],
+        "producers": [],
+        "venue": {
+          "handle": "aaaculturecomplex",
+          "name": "aaaculturecomplex"
+        }
+      },
+      "palette": [
+        "#060703",
+        "#514229",
+        "#b58762",
+        "#e5e8db"
+      ],
+      "accent": "#b58762",
+      "instagram": null,
+      "posted": false,
+      "cover_photo": "90babaf1-abfe-513b-8722-49e0b2f6b6b2",
+      "photos": [
+        "fddd379d-cc08-581f-85bb-76c2fd4676ab",
+        "90babaf1-abfe-513b-8722-49e0b2f6b6b2",
+        "26a28452-3eea-59ef-a77a-1185640b8791"
+      ]
+    },
+    {
+      "id": "4f34562c-f6c7-548b-af94-17df688db8ca",
+      "event": "420847fe-8618-58b8-8892-fbf70afe658c",
+      "number": "L01",
+      "label": "S10 · L01",
+      "name": "Ember",
+      "kind": "runway",
+      "on": true,
+      "credits": {
+        "designer": {
+          "handle": "mariobpro",
+          "name": "mariobpro"
+        },
+        "photographers": [
+          {
+            "handle": "victorhong.studio",
+            "name": "Victor Hong"
+          },
+          {
+            "handle": "alex.gueret01",
+            "name": "Alex Gueret"
+          }
+        ],
+        "producers": [],
+        "venue": {
+          "handle": "aaaculturecomplex",
+          "name": "aaaculturecomplex"
+        }
+      },
+      "palette": [
+        "#010201",
+        "#4f3e36",
+        "#cbbebd"
+      ],
+      "accent": "#4f3e36",
+      "instagram": "https://www.instagram.com/p/DbI1v3XlOvJ/",
+      "posted": true,
+      "cover_photo": "aa96c25f-438d-54ce-af43-548b86601cf7",
+      "photos": [
+        "269356ed-b51f-5d2f-901d-a6a9272b9d85",
+        "e1061117-3f96-5962-8eb3-ba9fa8478950",
+        "25eb53f5-693e-5c2d-bfbb-f60203b13098",
+        "aa96c25f-438d-54ce-af43-548b86601cf7"
+      ]
+    },
+    {
+      "id": "a29be400-fee8-5bb6-8663-0794e482805b",
+      "event": "735c1355-ba43-5ab4-8512-815f6ecf6a18",
+      "number": "L03",
+      "label": "S09 · L03",
+      "name": "NEON",
+      "kind": "runway",
+      "on": true,
+      "credits": {
+        "designer": {
+          "handle": "mariobpro",
+          "name": "mariobpro"
+        },
+        "photographers": [
+          {
+            "handle": "alex.gueret01",
+            "name": "Alex Gueret"
+          }
+        ],
+        "producers": [],
+        "venue": {
+          "handle": "dftsanfrancisco",
+          "name": "dftsanfrancisco"
+        }
+      },
+      "palette": [
+        "#2b2326",
+        "#91a42b",
+        "#98aeba",
+        "#a7c12d",
+        "#b6d845"
+      ],
+      "accent": "#a7c12d",
+      "instagram": null,
+      "posted": false,
+      "cover_photo": "2462c2df-c50f-5e15-968e-b079305a73fd",
+      "photos": [
+        "2462c2df-c50f-5e15-968e-b079305a73fd",
+        "08a17337-c76a-5948-9586-44cff02595b5",
+        "63d9d9a9-3f5d-58c8-8413-1de1464feb19"
       ]
     }
   ],
@@ -197,80 +580,499 @@
       "h": 2560
     },
     {
-      "id": "1385ec77-2bc1-55e0-b40a-85ba63e4eabe",
-      "src": "photos/1385ec77-2bc1-55e0-b40a-85ba63e4eabe.jpg",
-      "look": "486c3500-a8f6-51f9-93bd-9331cbd6c91e",
-      "event": "63abe29f-2aff-533c-9b8b-1691e4707216",
+      "id": "bdd9f6ff-fd0d-5ee6-8708-67d0d98bf2ba",
+      "src": "photos/bdd9f6ff-fd0d-5ee6-8708-67d0d98bf2ba.jpg",
+      "look": "a01fc1ea-f650-5016-8395-32a6b88f1cf6",
+      "event": "5236b18e-0319-5f40-8fea-f875a8994d88",
       "kind": "runway",
-      "grade": "B",
+      "grade": "A",
       "pick": false,
       "shot_scale": "portrait",
       "shot_type": null,
-      "shot_date": "2026-11-14",
-      "photographer": "denalex.fx",
-      "credit": "@denalex.fx",
+      "shot_date": "2024-01-02",
+      "photographer": "m2.ohh",
+      "credit": "@m2.ohh",
       "cover": false,
       "edited": false,
-      "alt": "TRANSFERS, Show 16",
+      "alt": "AURUM, Show 14",
       "w": 1707,
       "h": 2560
     },
     {
-      "id": "73449eb5-0831-55c2-95b9-ab5f8f56396c",
-      "src": "photos/73449eb5-0831-55c2-95b9-ab5f8f56396c.jpg",
-      "look": "486c3500-a8f6-51f9-93bd-9331cbd6c91e",
-      "event": "63abe29f-2aff-533c-9b8b-1691e4707216",
+      "id": "7c6eecce-ff03-5f17-a761-1dd1ed1d3c25",
+      "src": "photos/7c6eecce-ff03-5f17-a761-1dd1ed1d3c25.jpg",
+      "look": "a01fc1ea-f650-5016-8395-32a6b88f1cf6",
+      "event": "5236b18e-0319-5f40-8fea-f875a8994d88",
       "kind": "runway",
-      "grade": "B",
+      "grade": "A",
       "pick": false,
-      "shot_scale": "portrait",
+      "shot_scale": "full",
       "shot_type": null,
-      "shot_date": "2026-11-14",
-      "photographer": "denalex.fx",
-      "credit": "@denalex.fx",
+      "shot_date": "2026-10-10",
+      "photographer": "alex.gueret01",
+      "credit": "@alex.gueret01",
       "cover": false,
       "edited": false,
-      "alt": "TRANSFERS, Show 16",
-      "w": 1706,
+      "alt": "AURUM, Show 14",
+      "w": 1707,
       "h": 2560
     },
     {
-      "id": "d9285447-5c34-5350-b817-838423465364",
-      "src": "photos/d9285447-5c34-5350-b817-838423465364.jpg",
-      "look": "486c3500-a8f6-51f9-93bd-9331cbd6c91e",
-      "event": "63abe29f-2aff-533c-9b8b-1691e4707216",
+      "id": "833b861c-1195-5863-92bd-bc57e6a5c89d",
+      "src": "photos/833b861c-1195-5863-92bd-bc57e6a5c89d.jpg",
+      "look": "a01fc1ea-f650-5016-8395-32a6b88f1cf6",
+      "event": "5236b18e-0319-5f40-8fea-f875a8994d88",
       "kind": "runway",
-      "grade": "B",
+      "grade": "A",
       "pick": false,
       "shot_scale": "portrait",
       "shot_type": null,
-      "shot_date": "2026-11-14",
-      "photographer": "denalex.fx",
-      "credit": "@denalex.fx",
+      "shot_date": "2026-10-10",
+      "photographer": "dltabrzmediaphotography",
+      "credit": "@dltabrzmediaphotography",
+      "cover": false,
+      "edited": false,
+      "alt": "AURUM, Show 14",
+      "w": 1580,
+      "h": 2560
+    },
+    {
+      "id": "94d7e745-8179-5ef6-926f-171d446af29a",
+      "src": "photos/94d7e745-8179-5ef6-926f-171d446af29a.jpg",
+      "look": "a01fc1ea-f650-5016-8395-32a6b88f1cf6",
+      "event": "5236b18e-0319-5f40-8fea-f875a8994d88",
+      "kind": "runway",
+      "grade": "A",
+      "pick": true,
+      "shot_scale": "full",
+      "shot_type": null,
+      "shot_date": "2026-10-10",
+      "photographer": "apontevisuals",
+      "credit": "@apontevisuals",
       "cover": true,
       "edited": false,
-      "alt": "TRANSFERS, Show 16",
+      "alt": "AURUM, Show 14",
+      "order": 1,
       "w": 1707,
       "h": 2560
     },
     {
-      "id": "b907ad00-f3ba-5550-b562-b6845be96cbe",
-      "src": "photos/b907ad00-f3ba-5550-b562-b6845be96cbe.jpg",
-      "look": "486c3500-a8f6-51f9-93bd-9331cbd6c91e",
-      "event": "63abe29f-2aff-533c-9b8b-1691e4707216",
+      "id": "875e2e03-bbf2-5c78-a384-80ac1514f857",
+      "src": "photos/875e2e03-bbf2-5c78-a384-80ac1514f857.jpg",
+      "look": "a01fc1ea-f650-5016-8395-32a6b88f1cf6",
+      "event": "5236b18e-0319-5f40-8fea-f875a8994d88",
       "kind": "runway",
-      "grade": "C",
+      "grade": "A",
       "pick": false,
       "shot_scale": "portrait",
       "shot_type": null,
-      "shot_date": "2026-11-14",
-      "photographer": "denalex.fx",
-      "credit": "@denalex.fx",
+      "shot_date": "2026-10-10",
+      "photographer": "alex.gueret01",
+      "credit": "@alex.gueret01",
       "cover": false,
       "edited": false,
-      "alt": "TRANSFERS, Show 16",
+      "alt": "AURUM, Show 14",
       "w": 1707,
       "h": 2560
+    },
+    {
+      "id": "d765e78d-db0d-52fb-b8c5-2b875f5db1dc",
+      "src": "photos/d765e78d-db0d-52fb-b8c5-2b875f5db1dc.jpg",
+      "look": "a01fc1ea-f650-5016-8395-32a6b88f1cf6",
+      "event": "5236b18e-0319-5f40-8fea-f875a8994d88",
+      "kind": "runway",
+      "grade": "A",
+      "pick": false,
+      "shot_scale": "portrait",
+      "shot_type": null,
+      "shot_date": "2026-10-10",
+      "photographer": "michaelhruska3141",
+      "credit": "@michaelhruska3141",
+      "cover": false,
+      "edited": false,
+      "alt": "AURUM, Show 14",
+      "w": 1707,
+      "h": 2560
+    },
+    {
+      "id": "a47f761f-9358-593d-a0d0-9707396959ce",
+      "src": "photos/a47f761f-9358-593d-a0d0-9707396959ce.jpg",
+      "look": "13c4b0d9-d934-577c-9057-6496db8a8987",
+      "event": "5236b18e-0319-5f40-8fea-f875a8994d88",
+      "kind": "runway",
+      "grade": "A",
+      "pick": false,
+      "shot_scale": "portrait",
+      "shot_type": null,
+      "shot_date": "2026-10-10",
+      "photographer": "dltabrzmediaphotography",
+      "credit": "@dltabrzmediaphotography",
+      "cover": false,
+      "edited": false,
+      "alt": "Pink, Show 14",
+      "w": 1734,
+      "h": 2560
+    },
+    {
+      "id": "3a9374d6-1a1e-5f0b-b1f0-225ea34f0ca1",
+      "src": "photos/3a9374d6-1a1e-5f0b-b1f0-225ea34f0ca1.jpg",
+      "look": "13c4b0d9-d934-577c-9057-6496db8a8987",
+      "event": "5236b18e-0319-5f40-8fea-f875a8994d88",
+      "kind": "runway",
+      "grade": "A",
+      "pick": false,
+      "shot_scale": "full",
+      "shot_type": null,
+      "shot_date": "2026-10-10",
+      "photographer": "apontevisuals",
+      "credit": "@apontevisuals",
+      "cover": false,
+      "edited": false,
+      "alt": "Pink, Show 14",
+      "w": 1707,
+      "h": 2560
+    },
+    {
+      "id": "d3e18729-daa2-52cd-b458-071ef03e95cc",
+      "src": "photos/d3e18729-daa2-52cd-b458-071ef03e95cc.jpg",
+      "look": "13c4b0d9-d934-577c-9057-6496db8a8987",
+      "event": "5236b18e-0319-5f40-8fea-f875a8994d88",
+      "kind": "runway",
+      "grade": "A",
+      "pick": false,
+      "shot_scale": "full",
+      "shot_type": null,
+      "shot_date": "2026-10-10",
+      "photographer": "alex.gueret01",
+      "credit": "@alex.gueret01",
+      "cover": false,
+      "edited": false,
+      "alt": "Pink, Show 14",
+      "w": 1707,
+      "h": 2560
+    },
+    {
+      "id": "082a202f-7690-5fe3-994d-d363771f3fde",
+      "src": "photos/082a202f-7690-5fe3-994d-d363771f3fde.jpg",
+      "look": "13c4b0d9-d934-577c-9057-6496db8a8987",
+      "event": "5236b18e-0319-5f40-8fea-f875a8994d88",
+      "kind": "runway",
+      "grade": "A",
+      "pick": false,
+      "shot_scale": "portrait",
+      "shot_type": null,
+      "shot_date": "2026-10-10",
+      "photographer": "michaelhruska3141",
+      "credit": "@michaelhruska3141",
+      "cover": false,
+      "edited": false,
+      "alt": "Pink, Show 14",
+      "w": 1707,
+      "h": 2560
+    },
+    {
+      "id": "74af0999-eb43-5b98-9265-0720860d6b43",
+      "src": "photos/74af0999-eb43-5b98-9265-0720860d6b43.jpg",
+      "look": "13c4b0d9-d934-577c-9057-6496db8a8987",
+      "event": "5236b18e-0319-5f40-8fea-f875a8994d88",
+      "kind": "runway",
+      "grade": "B",
+      "pick": false,
+      "shot_scale": "portrait",
+      "shot_type": null,
+      "shot_date": "2024-01-02",
+      "photographer": "m2.ohh",
+      "credit": "@m2.ohh",
+      "cover": true,
+      "edited": false,
+      "alt": "Pink, Show 14",
+      "w": 1707,
+      "h": 2560
+    },
+    {
+      "id": "fddd379d-cc08-581f-85bb-76c2fd4676ab",
+      "src": "photos/fddd379d-cc08-581f-85bb-76c2fd4676ab.jpg",
+      "look": "79961fc9-810b-51ba-9294-3a17afdbc599",
+      "event": "9aeb6e54-f5fa-5737-98fd-bf2e43067aef",
+      "kind": "runway",
+      "grade": "A",
+      "pick": false,
+      "shot_scale": "env",
+      "shot_type": null,
+      "shot_date": "2026-09-19",
+      "photographer": "victorhong.studio",
+      "credit": "@victorhong.studio",
+      "cover": false,
+      "edited": false,
+      "alt": "TANGERINE, Show 12",
+      "w": 1363,
+      "h": 2048
+    },
+    {
+      "id": "90babaf1-abfe-513b-8722-49e0b2f6b6b2",
+      "src": "photos/90babaf1-abfe-513b-8722-49e0b2f6b6b2.jpg",
+      "look": "79961fc9-810b-51ba-9294-3a17afdbc599",
+      "event": "9aeb6e54-f5fa-5737-98fd-bf2e43067aef",
+      "kind": "runway",
+      "grade": "A",
+      "pick": false,
+      "shot_scale": "full",
+      "shot_type": null,
+      "shot_date": "2026-09-19",
+      "photographer": "lastnameblinks",
+      "credit": "@lastnameblinks",
+      "cover": true,
+      "edited": false,
+      "alt": "TANGERINE, Show 12",
+      "w": 2048,
+      "h": 2560
+    },
+    {
+      "id": "26a28452-3eea-59ef-a77a-1185640b8791",
+      "src": "photos/26a28452-3eea-59ef-a77a-1185640b8791.jpg",
+      "look": "79961fc9-810b-51ba-9294-3a17afdbc599",
+      "event": "9aeb6e54-f5fa-5737-98fd-bf2e43067aef",
+      "kind": "runway",
+      "grade": "A",
+      "pick": false,
+      "shot_scale": "portrait",
+      "shot_type": null,
+      "shot_date": "2026-09-19",
+      "photographer": "lastnameblinks",
+      "credit": "@lastnameblinks",
+      "cover": false,
+      "edited": false,
+      "alt": "TANGERINE, Show 12",
+      "w": 2048,
+      "h": 2560
+    },
+    {
+      "id": "c0af1ea7-fa87-5010-a326-5d7c3abeb082",
+      "src": "photos/c0af1ea7-fa87-5010-a326-5d7c3abeb082.jpg",
+      "look": "5b469a31-b811-5783-bad6-97e152841511",
+      "event": "9aeb6e54-f5fa-5737-98fd-bf2e43067aef",
+      "kind": "runway",
+      "grade": "A",
+      "pick": false,
+      "shot_scale": "full",
+      "shot_type": null,
+      "shot_date": "2026-09-19",
+      "photographer": "victorhong.studio",
+      "credit": "@victorhong.studio",
+      "cover": true,
+      "edited": false,
+      "alt": "dragon, Show 12",
+      "w": 1363,
+      "h": 2048
+    },
+    {
+      "id": "e7e1fb0e-5a9e-5a40-9888-de74de415148",
+      "src": "photos/e7e1fb0e-5a9e-5a40-9888-de74de415148.jpg",
+      "look": "5b469a31-b811-5783-bad6-97e152841511",
+      "event": "9aeb6e54-f5fa-5737-98fd-bf2e43067aef",
+      "kind": "runway",
+      "grade": "A",
+      "pick": false,
+      "shot_scale": "full",
+      "shot_type": null,
+      "shot_date": "2026-09-19",
+      "photographer": "captures.lux",
+      "credit": "@captures.lux",
+      "cover": false,
+      "edited": false,
+      "alt": "dragon, Show 12",
+      "w": 1707,
+      "h": 2560
+    },
+    {
+      "id": "83890306-0c5d-541d-b2cd-a767831cc5cc",
+      "src": "photos/83890306-0c5d-541d-b2cd-a767831cc5cc.jpg",
+      "look": "5b469a31-b811-5783-bad6-97e152841511",
+      "event": "9aeb6e54-f5fa-5737-98fd-bf2e43067aef",
+      "kind": "runway",
+      "grade": "A",
+      "pick": false,
+      "shot_scale": "full",
+      "shot_type": null,
+      "shot_date": "2026-09-19",
+      "photographer": "captures.lux",
+      "credit": "@captures.lux",
+      "cover": false,
+      "edited": false,
+      "alt": "dragon, Show 12",
+      "w": 1707,
+      "h": 2560
+    },
+    {
+      "id": "e632b7f6-5b84-576c-83ab-c0d57b52824f",
+      "src": "photos/e632b7f6-5b84-576c-83ab-c0d57b52824f.jpg",
+      "look": "5b469a31-b811-5783-bad6-97e152841511",
+      "event": "9aeb6e54-f5fa-5737-98fd-bf2e43067aef",
+      "kind": "runway",
+      "grade": "A",
+      "pick": false,
+      "shot_scale": "full",
+      "shot_type": null,
+      "shot_date": "2026-09-19",
+      "photographer": "captures.lux",
+      "credit": "@captures.lux",
+      "cover": false,
+      "edited": false,
+      "alt": "dragon, Show 12",
+      "w": 1707,
+      "h": 2560
+    },
+    {
+      "id": "b27d1876-6d85-5736-8663-be6d62a223c3",
+      "src": "photos/b27d1876-6d85-5736-8663-be6d62a223c3.jpg",
+      "look": "5b469a31-b811-5783-bad6-97e152841511",
+      "event": "9aeb6e54-f5fa-5737-98fd-bf2e43067aef",
+      "kind": "runway",
+      "grade": "A",
+      "pick": false,
+      "shot_scale": "full",
+      "shot_type": null,
+      "shot_date": "2026-09-19",
+      "photographer": "captures.lux",
+      "credit": "@captures.lux",
+      "cover": false,
+      "edited": false,
+      "alt": "dragon, Show 12",
+      "w": 1707,
+      "h": 2560
+    },
+    {
+      "id": "269356ed-b51f-5d2f-901d-a6a9272b9d85",
+      "src": "photos/269356ed-b51f-5d2f-901d-a6a9272b9d85.jpg",
+      "look": "4f34562c-f6c7-548b-af94-17df688db8ca",
+      "event": "420847fe-8618-58b8-8892-fbf70afe658c",
+      "kind": "runway",
+      "grade": "A",
+      "pick": false,
+      "shot_scale": "env",
+      "shot_type": null,
+      "shot_date": "2026-07-11",
+      "photographer": "victorhong.studio",
+      "credit": "@victorhong.studio",
+      "cover": false,
+      "edited": false,
+      "alt": "Ember, Show 10",
+      "w": 2048,
+      "h": 1363
+    },
+    {
+      "id": "e1061117-3f96-5962-8eb3-ba9fa8478950",
+      "src": "photos/e1061117-3f96-5962-8eb3-ba9fa8478950.jpg",
+      "look": "4f34562c-f6c7-548b-af94-17df688db8ca",
+      "event": "420847fe-8618-58b8-8892-fbf70afe658c",
+      "kind": "runway",
+      "grade": "A",
+      "pick": false,
+      "shot_scale": "full",
+      "shot_type": null,
+      "shot_date": "2026-07-11",
+      "photographer": "victorhong.studio",
+      "credit": "@victorhong.studio",
+      "cover": false,
+      "edited": false,
+      "alt": "Ember, Show 10",
+      "w": 2048,
+      "h": 1363
+    },
+    {
+      "id": "25eb53f5-693e-5c2d-bfbb-f60203b13098",
+      "src": "photos/25eb53f5-693e-5c2d-bfbb-f60203b13098.jpg",
+      "look": "4f34562c-f6c7-548b-af94-17df688db8ca",
+      "event": "420847fe-8618-58b8-8892-fbf70afe658c",
+      "kind": "runway",
+      "grade": "A",
+      "pick": false,
+      "shot_scale": "full",
+      "shot_type": null,
+      "shot_date": "2026-07-11",
+      "photographer": "victorhong.studio",
+      "credit": "@victorhong.studio",
+      "cover": false,
+      "edited": false,
+      "alt": "Ember, Show 10",
+      "w": 1363,
+      "h": 2048
+    },
+    {
+      "id": "aa96c25f-438d-54ce-af43-548b86601cf7",
+      "src": "photos/aa96c25f-438d-54ce-af43-548b86601cf7.jpg",
+      "look": "4f34562c-f6c7-548b-af94-17df688db8ca",
+      "event": "420847fe-8618-58b8-8892-fbf70afe658c",
+      "kind": "runway",
+      "grade": "B",
+      "pick": false,
+      "shot_scale": "full",
+      "shot_type": null,
+      "shot_date": "2026-07-11",
+      "photographer": "alex.gueret01",
+      "credit": "@alex.gueret01",
+      "cover": true,
+      "edited": false,
+      "alt": "Ember, Show 10",
+      "w": 1712,
+      "h": 2560
+    },
+    {
+      "id": "2462c2df-c50f-5e15-968e-b079305a73fd",
+      "src": "photos/2462c2df-c50f-5e15-968e-b079305a73fd.jpg",
+      "look": "a29be400-fee8-5bb6-8663-0794e482805b",
+      "event": "735c1355-ba43-5ab4-8512-815f6ecf6a18",
+      "kind": "runway",
+      "grade": "A",
+      "pick": false,
+      "shot_scale": "portrait",
+      "shot_type": null,
+      "shot_date": "2026-07-02",
+      "photographer": "alex.gueret01",
+      "credit": "@alex.gueret01",
+      "cover": true,
+      "edited": false,
+      "alt": "NEON, Show 9",
+      "w": 1707,
+      "h": 2560
+    },
+    {
+      "id": "08a17337-c76a-5948-9586-44cff02595b5",
+      "src": "photos/08a17337-c76a-5948-9586-44cff02595b5.jpg",
+      "look": "a29be400-fee8-5bb6-8663-0794e482805b",
+      "event": "735c1355-ba43-5ab4-8512-815f6ecf6a18",
+      "kind": "runway",
+      "grade": "A",
+      "pick": false,
+      "shot_scale": "portrait",
+      "shot_type": null,
+      "shot_date": "2026-07-02",
+      "photographer": "alex.gueret01",
+      "credit": "@alex.gueret01",
+      "cover": false,
+      "edited": false,
+      "alt": "NEON, Show 9",
+      "w": 1708,
+      "h": 2560
+    },
+    {
+      "id": "63d9d9a9-3f5d-58c8-8413-1de1464feb19",
+      "src": "photos/63d9d9a9-3f5d-58c8-8413-1de1464feb19.jpg",
+      "look": "a29be400-fee8-5bb6-8663-0794e482805b",
+      "event": "735c1355-ba43-5ab4-8512-815f6ecf6a18",
+      "kind": "runway",
+      "grade": "A",
+      "pick": false,
+      "shot_scale": "portrait",
+      "shot_type": null,
+      "shot_date": "2026-07-02",
+      "photographer": "alex.gueret01",
+      "credit": "@alex.gueret01",
+      "cover": false,
+      "edited": false,
+      "alt": "NEON, Show 9",
+      "w": 2560,
+      "h": 1707
     }
   ]
 }

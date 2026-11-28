@@ -6,19 +6,14 @@
 <meta name="theme-color" content="#0e0b0b">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%235c1a24'/%3E%3Cpath fill='%23eee7dc' fill-rule='evenodd' d='M20 54 27 10h10l7 44h-9l-1.2-9h-3.6L29 54zM31 37h2l-1-11z'/%3E%3C/svg%3E">
 <title>Aurum Kathuria · Model</title>
-<meta name="description" content="Aurum Kathuria, model based in San Francisco. Digitals, portfolio, runway and booking contact.">
+<meta name="description" content="Aurum Kathuria, model based in San Francisco. 5'11&quot;. Portfolio, runway, digitals and booking.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --night: #0e0b0b;      /* near-black */
-    --maroon: #5c1a24;     /* messy & maroon */
-    --wine: #2a1013;
-    --bone: #eee7dc;       /* off-white type */
-    --dim: #a89c95;
-    --ember: #e07a45;      /* accent from the EMBER look */
-    --cobalt: #2f56b0;
+    --night: #0e0b0b; --maroon: #5c1a24; --wine: #2a1013;
+    --bone: #eee7dc; --dim: #a89c95; --ember: #e07a45; --cobalt: #2f56b0;
     --rule: rgba(238, 231, 220, .16);
     --display: "Anton", "Impact", "Arial Narrow Bold", sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
@@ -26,19 +21,20 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; background: var(--night); }
   body { background: var(--night); color: var(--bone); font-family: var(--mono); font-size: 14px; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
-  /* film grain */
-  body::before { content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
   a { color: inherit; }
-  .label { font-family: var(--mono); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; }
-  .display { font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: .9; letter-spacing: .005em; }
+  img { display: block; }
+  .label { font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+  .display { font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: .92; letter-spacing: .005em; }
+  .dim { color: var(--dim); }
 
-  /* Top strip + menu */
-  .strip { text-align: center; padding: 10px 16px; border-bottom: 1px solid var(--rule); color: var(--dim); }
-  .strip a { color: var(--bone); text-decoration: none; }
-  .bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 10px 18px; background: rgba(14, 11, 11, .88); backdrop-filter: blur(6px); }
-  .menu-open .bar { background: transparent; backdrop-filter: none; }
+  /* Header + menu */
+  .bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 10px 18px; background: rgba(14, 11, 11, .9); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); }
+  .menu-open .bar { background: transparent; backdrop-filter: none; border-color: transparent; }
   .mark { font-family: var(--display); font-size: 20px; letter-spacing: .02em; text-decoration: none; text-transform: uppercase; }
+  .nav-inline { display: none; gap: 26px; }
+  .nav-inline a { text-decoration: none; color: var(--dim); }
+  .nav-inline a[aria-current="page"], .nav-inline a:hover { color: var(--bone); }
+  @media (min-width: 860px) { .nav-inline { display: flex; } .menu-btn { display: none !important; } }
   .menu-btn { width: 40px; height: 40px; border: 0; background: transparent; cursor: pointer; display: grid; place-content: center; gap: 6px; }
   .menu-btn span { display: block; width: 24px; height: 1.5px; background: var(--bone); transition: transform .25s, opacity .25s; }
   .menu-open .menu-btn span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
@@ -51,48 +47,76 @@
   nav.menu a .display { font-size: clamp(48px, 13vw, 96px); }
   nav.menu a[aria-current="page"] .display { color: var(--ember); }
 
-  main { flex: 1; width: 100%; max-width: 1080px; margin: 0 auto; padding: 18px 18px 56px; }
+  main { flex: 1; width: 100%; max-width: 1240px; margin: 0 auto; padding: 22px 18px 64px; }
   section[data-page] { display: none; }
   section[data-page].active { display: block; animation: rise .4s ease; }
   .no-js section[data-page] { display: block; margin-bottom: 96px; }
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-  .head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid var(--rule); padding-bottom: 10px; margin-bottom: 22px; gap: 12px; }
-  .head .display { font-size: clamp(56px, 14vw, 120px); }
-  .head .label { color: var(--dim); text-align: right; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; border-bottom: 1px solid var(--rule); padding-bottom: 10px; margin-bottom: 26px; }
+  .head .display { font-size: clamp(52px, 12vw, 110px); }
 
-  /* Photo slots: the picture appears once the file is uploaded */
-  .ph { position: relative; overflow: hidden; aspect-ratio: 4 / 5;
-        background: radial-gradient(90% 70% at 30% 20%, rgba(92, 26, 36, .85), rgba(42, 16, 19, .9) 55%, #140f0f); }
-  .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* Photos */
+  .ph { position: relative; overflow: hidden; background: radial-gradient(90% 70% at 30% 20%, rgba(92, 26, 36, .7), rgba(42, 16, 19, .9) 55%, #140f0f); aspect-ratio: 2 / 3; }
+  .ph img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s; }
+  .ph img.in { opacity: 1; }
   .ph.missing img { display: none; }
-  .ph.missing::after { content: attr(data-label); position: absolute; left: 12px; top: 10px; font-family: var(--mono); font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: rgba(238, 231, 220, .45); }
-
-  /* Cover card, built like the IG show covers */
-  .cover { position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
-  .cover .ph { position: absolute; inset: 0; aspect-ratio: auto; }
-  .cover .ph.missing::after { content: none; }
-  .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(14, 11, 11, .92) 0%, rgba(14, 11, 11, .55) 32%, rgba(14, 11, 11, 0) 60%); pointer-events: none; }
-  .cover .text { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 2; }
-  .cover .kicker { color: var(--bone); opacity: .85; margin-bottom: 4px; }
-  .cover .kicker.ember { color: var(--ember); opacity: 1; }
-  .cover .title { font-size: clamp(54px, 15vw, 92px); }
-  .cover .credit { margin-top: 10px; font-size: 10px; letter-spacing: .24em; opacity: .8; }
+  .ph.missing::after { content: attr(data-label); position: absolute; left: 12px; top: 10px; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: rgba(238, 231, 220, .45); }
+  .cap { display: flex; justify-content: space-between; gap: 10px; padding-top: 7px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+  .cap a { text-decoration: none; color: var(--bone); }
+  .cap a:hover { color: var(--ember); }
 
   /* Home */
-  .home { max-width: 520px; margin: 0 auto; }
-  .home .cover .title { font-size: clamp(64px, 19vw, 118px); }
-  .tag { display: flex; justify-content: space-between; margin: 14px 0 26px; color: var(--dim); }
-  .index { list-style: none; border-top: 1px solid var(--rule); }
-  .index a { display: grid; grid-template-columns: 3em 1fr auto; align-items: baseline; padding: 14px 2px; border-bottom: 1px solid var(--rule); text-decoration: none; transition: color .2s, padding .2s; }
-  .index a .num { color: var(--dim); }
-  .index a .display { font-size: 34px; }
-  .index a .arrow { font-family: var(--mono); color: var(--dim); }
-  .index a:hover, .index a:focus-visible { color: var(--ember); padding-left: 8px; }
+  .intro { display: grid; gap: 22px; }
+  @media (min-width: 860px) { .intro { grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: end; } }
+  .intro .ph { aspect-ratio: 4 / 5; }
+  .intro h1 { font-size: clamp(68px, 16vw, 150px); }
+  .intro .role { color: var(--ember); margin: 14px 0 22px; }
+  .stats-line { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 14px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .stats-line b { font-weight: 500; color: var(--dim); margin-right: 6px; }
+  .avail { margin: 18px 0 24px; color: var(--dim); max-width: 42ch; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; gap: 18px; justify-content: space-between; align-items: center; padding: 14px 18px; text-decoration: none; border: 1px solid var(--bone); transition: background .2s, color .2s, border-color .2s; }
+  .btn.solid { background: var(--bone); color: var(--night); }
+  .btn:hover, .btn:focus-visible { background: var(--ember); border-color: var(--ember); color: var(--night); }
+  .selects { margin-top: 56px; }
+  .selects .grid { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 860px) { .selects .grid { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+  .sub { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+  .sub a { text-decoration: none; }
+  .sub a:hover { color: var(--ember); }
 
-  /* Digitals: credits card */
+  /* Portfolio: one block per shoot */
+  .shoot { padding: 0 0 46px; margin-bottom: 40px; border-bottom: 1px solid var(--rule); }
+  .shoot:last-child { border-bottom: 0; }
+  .ev-head { display: grid; gap: 8px; margin-bottom: 18px; }
+  @media (min-width: 860px) { .ev-head { grid-template-columns: 1fr auto; align-items: end; } }
+  .ev-head h3 { font-size: clamp(40px, 8vw, 64px); }
+  .credits { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--dim); }
+  .credits a { color: var(--bone); text-decoration: none; }
+  .credits a:hover { color: var(--ember); }
+  .credits .k { color: var(--dim); }
+  .ig-link { text-decoration: none; color: var(--dim); white-space: nowrap; }
+  .ig-link:hover { color: var(--ember); }
+  .shoot .photos { columns: 1; column-gap: 18px; }
+  @media (min-width: 720px) { .shoot .photos { columns: 2; } }
+  .shoot figure { break-inside: avoid; margin-bottom: 18px; }
+
+  /* Runway: one row per show */
+  .show { display: grid; gap: 16px; padding: 26px 0; border-top: 1px solid var(--rule); }
+  .show:first-child { border-top: 0; padding-top: 0; }
+  @media (min-width: 860px) { .show { grid-template-columns: 280px 1fr; gap: 32px; } }
+  .show .date { color: var(--ember); }
+  .show h3 { font-size: clamp(36px, 7vw, 52px); margin: 6px 0 8px; }
+  .show .meta { color: var(--dim); display: grid; gap: 2px; }
+  .show .meta a { color: var(--bone); text-decoration: none; }
+  .show .meta a:hover { color: var(--ember); }
+  .strip { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; scrollbar-width: thin; scrollbar-color: var(--maroon) transparent; }
+  .strip figure { flex: 0 0 auto; width: clamp(190px, 46vw, 260px); scroll-snap-align: start; }
+
+  /* Digitals */
   .comp { display: grid; gap: 18px; }
-  @media (min-width: 820px) { .comp { grid-template-columns: 360px 1fr; align-items: start; } }
+  @media (min-width: 860px) { .comp { grid-template-columns: 360px 1fr; align-items: start; } }
   .card { background: var(--bone); color: var(--night); padding: 22px 20px 20px; }
   .card .who { font-family: var(--display); font-size: 40px; text-transform: uppercase; line-height: .95; }
   .card .where { margin: 6px 0 18px; }
@@ -100,58 +124,38 @@
   .card dt { letter-spacing: .18em; text-transform: uppercase; font-size: 11px; color: #5d524d; padding-top: 1px; }
   .card dd { font-weight: 500; }
   .swatches { display: grid; grid-template-columns: repeat(5, 1fr); height: 22px; margin-top: 20px; }
-  .swatches i:nth-child(1) { background: var(--night); }
-  .swatches i:nth-child(2) { background: var(--maroon); }
-  .swatches i:nth-child(3) { background: var(--ember); }
-  .swatches i:nth-child(4) { background: var(--cobalt); }
+  .swatches i:nth-child(1) { background: var(--night); } .swatches i:nth-child(2) { background: var(--maroon); }
+  .swatches i:nth-child(3) { background: var(--ember); } .swatches i:nth-child(4) { background: var(--cobalt); }
   .swatches i:nth-child(5) { background: #c9bfb2; }
-
-  /* Contact sheet */
-  .sheet { display: grid; gap: 10px; grid-template-columns: repeat(2, 1fr); }
-  .sheet.three { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  @media (min-width: 720px) { .sheet { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
-  .frame { border: 1px solid var(--rule); padding: 6px 6px 4px; }
-  .frame figcaption { display: flex; justify-content: space-between; padding-top: 5px; font-size: 9.5px; letter-spacing: .2em; color: var(--dim); text-transform: uppercase; }
-
-  /* Runway grid of show covers */
-  .shows { display: grid; gap: 14px; }
-  @media (min-width: 640px) { .shows { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 980px) { .shows { grid-template-columns: repeat(3, 1fr); } }
-  .shows .cover .title { font-size: clamp(54px, 13vw, 76px); }
-  a.cover { display: block; text-decoration: none; color: inherit; }
-  .cover .ig { position: absolute; top: 12px; right: 12px; z-index: 2; font-size: 10px; opacity: .75; transition: opacity .2s, color .2s; }
-  a.cover:hover .ig, a.cover:focus-visible .ig { opacity: 1; color: var(--ember); }
-  .frame figcaption span:last-child { text-transform: none; letter-spacing: .08em; }
-  .pref { color: var(--ember); margin: 0 0 8px; }
-
-  .next { display: inline-block; margin-top: 30px; text-decoration: none; border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
-  .next:hover { color: var(--ember); border-color: var(--ember); }
+  .card .btn { margin-top: 16px; width: 100%; border-color: var(--night); background: var(--night); color: var(--bone); }
+  .digis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 
   /* Contact */
-  .contact { max-width: 520px; }
-  .contact p { color: var(--dim); margin-bottom: 22px; max-width: 34ch; }
-  .btns { display: grid; gap: 10px; }
-  .btn { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; text-decoration: none; border: 1px solid var(--bone); transition: background .2s, color .2s; }
-  .btn.solid { background: var(--bone); color: var(--night); }
-  .btn:hover, .btn:focus-visible { background: var(--ember); border-color: var(--ember); color: var(--night); }
+  .contact { max-width: 560px; }
+  .contact p { color: var(--dim); margin-bottom: 22px; max-width: 40ch; }
+  .pref { color: var(--ember); margin: 0 0 8px; }
+  .contact .btns { display: grid; gap: 10px; }
+  .contact .btn { display: flex; }
 
+  .empty { color: var(--dim); padding: 18px 0; }
   footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 18px; border-top: 1px solid var(--rule); color: var(--dim); }
   footer a { color: var(--bone); text-decoration: none; }
 </style>
 </head>
 <body class="no-js">
 
-<div class="strip label">San Francisco · <a href="https://www.instagram.com/whoa_aurum/" target="_blank" rel="noopener">@whoa_aurum</a></div>
-
 <div class="bar">
-  <a class="mark" href="#home">Aurum</a>
+  <a class="mark" href="#home">Aurum Kathuria</a>
+  <div class="nav-inline label">
+    <a href="#portfolio">Portfolio</a><a href="#runway">Runway</a><a href="#digitals">Digitals</a><a href="#contact">Contact</a>
+  </div>
   <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </div>
 <nav class="menu" id="menu">
   <a href="#home"><span class="label">00</span><span class="display">Home</span></a>
-  <a href="#digitals"><span class="label">01</span><span class="display">Digitals</span></a>
-  <a href="#portfolio"><span class="label">02</span><span class="display">Portfolio</span></a>
-  <a href="#runway"><span class="label">03</span><span class="display">Runway</span></a>
+  <a href="#portfolio"><span class="label">01</span><span class="display">Portfolio</span></a>
+  <a href="#runway"><span class="label">02</span><span class="display">Runway</span></a>
+  <a href="#digitals"><span class="label">03</span><span class="display">Digitals</span></a>
   <a href="#contact"><span class="label">04</span><span class="display">Contact</span></a>
 </nav>
 
@@ -159,28 +163,42 @@
 
   <!-- HOME -->
   <section data-page="home">
-    <div class="home">
-      <div class="cover">
-        <div class="ph"><img src="photos/cover.jpg" alt="Aurum Kathuria"></div>
-        <div class="text">
-          <div class="label kicker ember">Model · San Francisco</div>
-          <h1 class="display title">Aurum<br>Kathuria</h1>
-          <div class="label credit">@whoa_aurum · Runway · Editorial · Commercial</div>
+    <div class="intro">
+      <div class="ph" id="hero" data-label="Cover photo"></div>
+      <div>
+        <h1 class="display">Aurum<br>Kathuria</h1>
+        <div class="label role">Model · San Francisco</div>
+        <div class="stats-line label">
+          <span><b>Height</b>5'11"</span><span><b>Suit</b>36L</span><span><b>Waist</b>29"</span><span><b>Inseam</b>33"</span><span><b>Shoe</b>10.5 US</span>
+        </div>
+        <p class="avail">Available for runway, editorial and commercial work in the SF Bay Area.</p>
+        <div class="ctas">
+          <a class="btn solid label" href="#contact"><span>Book Aurum</span><span>→</span></a>
+          <a class="btn label" href="#digitals"><span>Digitals</span><span>→</span></a>
         </div>
       </div>
-      <div class="tag label"><span>Messy &amp; maroon</span><span>Bay Area</span></div>
-      <ul class="index">
-        <li><a href="#digitals"><span class="label num">01</span><span class="display">Digitals</span><span class="arrow">→</span></a></li>
-        <li><a href="#portfolio"><span class="label num">02</span><span class="display">Portfolio</span><span class="arrow">→</span></a></li>
-        <li><a href="#runway"><span class="label num">03</span><span class="display">Runway</span><span class="arrow">→</span></a></li>
-        <li><a href="#contact"><span class="label num">04</span><span class="display">Contact</span><span class="arrow">→</span></a></li>
-      </ul>
     </div>
+    <div class="selects" id="selects-wrap">
+      <div class="sub"><span class="label dim">Selected work</span><a class="label" href="#portfolio">Portfolio →</a></div>
+      <div class="grid" id="selects"></div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO (shoots) -->
+  <section data-page="portfolio">
+    <div class="head"><h2 class="display">Portfolio</h2><span class="label dim" id="pf-count"></span></div>
+    <div id="shoots"></div>
+  </section>
+
+  <!-- RUNWAY -->
+  <section data-page="runway">
+    <div class="head"><h2 class="display">Runway</h2><span class="label dim" id="rw-count"></span></div>
+    <div id="shows"></div>
   </section>
 
   <!-- DIGITALS -->
   <section data-page="digitals">
-    <div class="head"><h2 class="display">Digitals</h2><span class="label">01 / Comp card</span></div>
+    <div class="head"><h2 class="display">Digitals</h2><span class="label dim">Comp card</span></div>
     <div class="comp">
       <div class="card">
         <div class="who">Aurum<br>Kathuria</div>
@@ -197,51 +215,19 @@
           <dt>Eyes</dt><dd>Brown</dd>
         </dl>
         <div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <a class="btn label" id="compcard" href="#" hidden><span>Download comp card</span><span>↓</span></a>
       </div>
-      <div class="sheet three">
-        <figure class="frame"><div class="ph" data-label="Front"><img src="photos/digital-1.jpg" alt="Digital, front"></div><figcaption><span>01A</span><span>Front</span></figcaption></figure>
-        <figure class="frame"><div class="ph" data-label="Profile"><img src="photos/digital-2.jpg" alt="Digital, profile"></div><figcaption><span>02A</span><span>Profile</span></figcaption></figure>
-        <figure class="frame"><div class="ph" data-label="Full"><img src="photos/digital-3.jpg" alt="Digital, full length"></div><figcaption><span>03A</span><span>Full</span></figcaption></figure>
+      <div class="digis">
+        <figure><div class="ph" data-label="Front"><img src="photos/digital-1.jpg" alt="Digital, front"></div><figcaption class="cap"><span>Front</span></figcaption></figure>
+        <figure><div class="ph" data-label="Profile"><img src="photos/digital-2.jpg" alt="Digital, profile"></div><figcaption class="cap"><span>Profile</span></figcaption></figure>
+        <figure><div class="ph" data-label="Full length"><img src="photos/digital-3.jpg" alt="Digital, full length"></div><figcaption class="cap"><span>Full length</span></figcaption></figure>
       </div>
     </div>
-    <a class="next label" href="#portfolio">02 Portfolio →</a>
-  </section>
-
-  <!-- PORTFOLIO -->
-  <section data-page="portfolio">
-    <div class="head"><h2 class="display">Portfolio</h2><span class="label">02 / Contact sheet</span></div>
-    <div class="sheet" id="portfolio-list">
-      <figure class="frame"><div class="ph" data-label="Frame 01"><img src="photos/portfolio-1.jpg" alt=""></div><figcaption><span>01</span><span>▸</span></figcaption></figure>
-      <figure class="frame"><div class="ph" data-label="Frame 02"><img src="photos/portfolio-2.jpg" alt=""></div><figcaption><span>02</span><span>▸</span></figcaption></figure>
-      <figure class="frame"><div class="ph" data-label="Frame 03"><img src="photos/portfolio-3.jpg" alt=""></div><figcaption><span>03</span><span>▸</span></figcaption></figure>
-      <figure class="frame"><div class="ph" data-label="Frame 04"><img src="photos/portfolio-4.jpg" alt=""></div><figcaption><span>04</span><span>▸</span></figcaption></figure>
-      <figure class="frame"><div class="ph" data-label="Frame 05"><img src="photos/portfolio-5.jpg" alt=""></div><figcaption><span>05</span><span>▸</span></figcaption></figure>
-      <figure class="frame"><div class="ph" data-label="Frame 06"><img src="photos/portfolio-6.jpg" alt=""></div><figcaption><span>06</span><span>▸</span></figcaption></figure>
-    </div>
-    <a class="next label" href="#runway">03 Runway →</a>
-  </section>
-
-  <!-- RUNWAY -->
-  <section data-page="runway">
-    <div class="head"><h2 class="display">Runway</h2><span class="label">03 / 2026</span></div>
-    <div class="shows" id="runway-list">
-      <div class="cover"><div class="ph"><img src="photos/runway-transfers.jpg" alt="Runway look, Transfers"></div>
-        <div class="text"><div class="label kicker">Show 16</div><h3 class="display title">Transfers</h3><div class="label credit">Nov '26</div></div></div>
-      <div class="cover"><div class="ph"><img src="photos/runway-cobalt.jpg" alt="Runway look, Cobalt"></div>
-        <div class="text"><div class="label kicker">Show 12</div><h3 class="display title">Cobalt</h3><div class="label credit">Sept '26</div></div></div>
-      <div class="cover"><div class="ph"><img src="photos/runway-bordeaux.jpg" alt="Runway look, Bordeaux"></div>
-        <div class="text"><div class="label kicker">Show 11</div><h3 class="display title">Bordeaux</h3><div class="label credit">Sept '26</div></div></div>
-      <div class="cover"><div class="ph"><img src="photos/runway-altryx.jpg" alt="Runway look, Altryx"></div>
-        <div class="text"><div class="label kicker">Show 09</div><h3 class="display title">Altryx</h3><div class="label credit">@swaggcreator · July '26</div></div></div>
-      <div class="cover"><div class="ph"><img src="photos/runway-ember.jpg" alt="Runway look, Ember, Mario B 2026 Birthday Show"></div>
-        <div class="text"><div class="label kicker ember">Look 01</div><h3 class="display title">Ember</h3><div class="label credit">@mariobpro · AAACC · July '26</div></div></div>
-    </div>
-    <a class="next label" href="#contact">04 Contact →</a>
   </section>
 
   <!-- CONTACT -->
   <section data-page="contact">
-    <div class="head"><h2 class="display">Contact</h2><span class="label">04 / Booking</span></div>
+    <div class="head"><h2 class="display">Contact</h2><span class="label dim">Booking</span></div>
     <div class="contact">
       <p>Bookings, shoots and collaborations. Based in San Francisco. Instagram DMs are the fastest way to reach me.</p>
       <div class="label pref">Preferred</div>
@@ -260,68 +246,163 @@
   document.body.classList.remove('no-js');
   document.getElementById('yr').textContent = new Date().getFullYear();
 
-  // Placeholder for any photo file that isn't uploaded yet
-  function bindPh(img) {
-    function miss() { img.parentElement.classList.add('missing'); }
-    if (img.complete && img.naturalWidth === 0) miss();
-    img.addEventListener('error', miss);
-  }
-  document.querySelectorAll('.ph img').forEach(bindPh);
-
-  // Runway + Portfolio come from site.json, published by Tearsheet Studio.
-  // If it's missing or a list is empty, the placeholders above stay.
+  /* ---------- helpers ---------- */
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
+    if (text != null && text !== '') e.textContent = text;
     return e;
   }
-  function photo(src, alt, label) {
-    var ph = el('div', 'ph'); if (label) ph.dataset.label = label;
-    var img = new Image(); img.src = src; img.alt = alt || ''; img.loading = 'lazy'; img.decoding = 'async';
-    ph.appendChild(img); bindPh(img);
+  function bindImg(img) {
+    function ok() { img.classList.add('in'); }
+    function miss() { img.parentElement.classList.add('missing'); }
+    if (img.complete) { img.naturalWidth ? ok() : miss(); }
+    img.addEventListener('load', ok); img.addEventListener('error', miss);
+  }
+  document.querySelectorAll('.ph img').forEach(bindImg);
+  function fillPh(ph, p, alt, eager) {
+    ph.textContent = ''; ph.classList.remove('missing');
+    if (!p || !p.src) { ph.classList.add('missing'); return ph; }
+    var img = new Image(); img.alt = alt || ''; img.decoding = 'async';
+    if (!eager) img.loading = 'lazy';
+    img.src = p.src; ph.appendChild(img); bindImg(img);
     return ph;
   }
-  function renderRunway(list) {
-    var box = document.getElementById('runway-list');
-    if (!box || !Array.isArray(list) || !list.length) return;
-    box.textContent = '';
-    list.forEach(function (r) {
-      var card = el(r.instagram ? 'a' : 'div', 'cover');
-      if (r.instagram) { card.href = r.instagram; card.target = '_blank'; card.rel = 'noopener'; card.setAttribute('aria-label', (r.title || 'Look') + ' on Instagram'); }
-      card.appendChild(photo(r.cover, r.title ? 'Runway look, ' + r.title : 'Runway look'));
-      if (r.instagram) card.appendChild(el('span', 'label ig', 'Instagram ↗'));
-      var t = el('div', 'text');
-      var k = el('div', 'label kicker', r.kicker || '');
-      if (r.accent && /^#[0-9a-f]{3,8}$/i.test(r.accent)) { k.style.color = r.accent; k.style.opacity = 1; }
-      t.appendChild(k);
-      t.appendChild(el('h3', 'display title', r.title || ''));
-      if (r.credit) t.appendChild(el('div', 'label credit', r.credit));
-      card.appendChild(t);
-      box.appendChild(card);
+  function frame(p, alt, ratio, capLeft, capRight) {
+    var f = el('figure');
+    var ph = el('div', 'ph');
+    if (ratio && p.w && p.h) ph.style.aspectRatio = p.w + ' / ' + p.h;
+    fillPh(ph, p, alt);
+    f.appendChild(ph);
+    var c = el('figcaption', 'cap');
+    c.appendChild(capLeft || el('span')); if (capRight) c.appendChild(capRight);
+    f.appendChild(c);
+    return f;
+  }
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function fmtDate(iso, withDay) {
+    var m = /^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(iso || ''); if (!m) return '';
+    return (withDay && m[3] ? +m[3] + ' ' : '') + MONTHS[+m[2] - 1] + ' ' + m[1];
+  }
+  function person(x) {
+    if (!x || !(x.name || x.handle)) return null;
+    var label = x.name || '@' + x.handle;
+    if (!x.handle) return el('span', null, label);
+    var a = el('a', null, label); a.href = 'https://www.instagram.com/' + x.handle.replace(/^@/, '') + '/'; a.target = '_blank'; a.rel = 'noopener';
+    return a;
+  }
+  function people(list) {
+    var wrap = el('span'); var first = true;
+    (list || []).forEach(function (x) { var n = person(x); if (!n) return; if (!first) wrap.appendChild(document.createTextNode(', ')); wrap.appendChild(n); first = false; });
+    return first ? null : wrap;
+  }
+  function igLink(urls) {
+    if (!urls || !urls.length) return null;
+    var a = el('a', 'label ig-link', 'View on Instagram ↗'); a.href = urls[0]; a.target = '_blank'; a.rel = 'noopener';
+    return a;
+  }
+
+  /* ---------- v1 → v2 adapter (until Tearsheet publishes v2) ---------- */
+  function fromV1(d) {
+    var byShow = {}, order = [];
+    (d.runway || []).forEach(function (r) {
+      var key = r.kicker || r.label || r.id;
+      if (!byShow[key]) { byShow[key] = { id: key, date: r.date, show: (r.kicker || '').replace(/^show\s*/i, 'Show '), designersText: [], venue: null, instagram: [], photos: [] }; order.push(key); }
+      var ev = byShow[key];
+      var who = (r.credit || '').split(' · ')[0].replace(/[()]/g, '').trim();
+      if (who && !/'\d\d$/.test(who) && ev.designersText.indexOf(who) < 0) ev.designersText.push(who);
+      if (r.instagram) ev.instagram.push(r.instagram);
+      ev.photos.push({ src: r.cover, look: r.title });
+    });
+    return { version: 1, runway: order.map(function (k) { return byShow[k]; }), shoots: [] };
+  }
+
+  /* ---------- render ---------- */
+  function renderHome(d) {
+    var all = [];
+    (d.shoots || []).forEach(function (e) { (e.photos || []).forEach(function (p) { all.push({ p: p, e: e, kind: 'shoot' }); }); });
+    (d.runway || []).forEach(function (e) { (e.photos || []).forEach(function (p) { all.push({ p: p, e: e, kind: 'runway' }); }); });
+    var ranked = all.filter(function (x) { return typeof x.p.featured === 'number'; }).sort(function (a, b) { return a.p.featured - b.p.featured; });
+    var hero = ranked[0] || all[0];
+    if (hero) fillPh(document.getElementById('hero'), hero.p, 'Aurum Kathuria', true);
+    var picks = ranked.length ? ranked.slice(1, 7) : all.slice(1, 7);
+    var box = document.getElementById('selects');
+    if (!picks.length) { document.getElementById('selects-wrap').hidden = true; return; }
+    picks.forEach(function (x) {
+      var what = x.kind === 'shoot' ? (x.e.title || 'Shoot') : (x.e.show || 'Runway');
+      box.appendChild(frame(x.p, what, false, el('span', null, x.kind === 'shoot' ? 'Editorial' : 'Runway'), el('span', null, what)));
     });
   }
-  function renderPortfolio(list) {
-    var box = document.getElementById('portfolio-list');
-    if (!box || !Array.isArray(list) || !list.length) return;
-    box.textContent = '';
-    list.forEach(function (p, i) {
-      var f = el('figure', 'frame');
-      var n = String(i + 1).padStart(2, '0');
-      f.appendChild(photo(p.src, p.alt, 'Frame ' + n));
-      var cap = el('figcaption');
-      cap.appendChild(el('span', null, n));
-      cap.appendChild(el('span', null, p.credit || '▸'));
-      f.appendChild(cap);
-      box.appendChild(f);
+
+  function renderShoots(list) {
+    var box = document.getElementById('shoots'); box.textContent = '';
+    if (!list || !list.length) { box.appendChild(el('p', 'empty label', 'New work coming soon.')); return; }
+    document.getElementById('pf-count').textContent = list.length + (list.length === 1 ? ' shoot' : ' shoots');
+    list.forEach(function (e) {
+      var s = el('article', 'shoot');
+      var h = el('div', 'ev-head');
+      var left = el('div');
+      left.appendChild(el('div', 'label dim', [e.kind, fmtDate(e.date)].filter(Boolean).join(' · ')));
+      left.appendChild(el('h3', 'display', e.title || 'Untitled'));
+      var cr = el('div', 'credits label');
+      var c = person(e.client); if (c) { cr.appendChild(el('span', 'k', 'For')); cr.appendChild(c); }
+      (e.team || []).forEach(function (t) { var n = person(t); if (n) { var w = el('span'); w.appendChild(el('span', 'k', (t.role || '') + ' ')); w.appendChild(n); cr.appendChild(w); } });
+      if (e.location && (e.location.name || e.location.city)) cr.appendChild(el('span', null, [e.location.name, e.location.city].filter(Boolean).join(', ')));
+      left.appendChild(cr);
+      h.appendChild(left);
+      var ig = igLink(e.instagram); if (ig) h.appendChild(ig);
+      s.appendChild(h);
+      var ph = el('div', 'photos');
+      (e.photos || []).forEach(function (p) {
+        var by = person(p.photographer);
+        ph.appendChild(frame(p, (e.title || 'Shoot') + (p.look ? ', ' + p.look : ''), true, el('span', null, p.look || ''), by ? (function () { var w = el('span'); w.appendChild(document.createTextNode('Photo ')); w.appendChild(by); return w; })() : null));
+      });
+      s.appendChild(ph);
+      box.appendChild(s);
     });
+  }
+
+  function renderRunway(list) {
+    var box = document.getElementById('shows'); box.textContent = '';
+    if (!list || !list.length) { box.appendChild(el('p', 'empty label', 'Shows coming soon.')); return; }
+    document.getElementById('rw-count').textContent = list.length + (list.length === 1 ? ' show' : ' shows');
+    list.forEach(function (e) {
+      var row = el('article', 'show');
+      var meta = el('div');
+      meta.appendChild(el('div', 'label date', fmtDate(e.date, true)));
+      var designers = people(e.designers);
+      var title = designers ? designers.textContent : (e.designersText && e.designersText.join(', ')) || e.show || 'Show';
+      meta.appendChild(el('h3', 'display', title));
+      var m = el('div', 'meta label');
+      if (designers) { var d1 = el('span'); d1.appendChild(designers); m.appendChild(d1); }
+      if (e.show && e.show !== title) m.appendChild(el('span', null, e.show));
+      if (e.venue && (e.venue.name || e.venue.city)) m.appendChild(el('span', null, [e.venue.name, e.venue.city].filter(Boolean).join(', ')));
+      var pr = people(e.producers); if (pr) { var w = el('span'); w.appendChild(document.createTextNode('Produced by ')); w.appendChild(pr); m.appendChild(w); }
+      var ig = igLink(e.instagram); if (ig) { ig.style.marginTop = '8px'; m.appendChild(ig); }
+      meta.appendChild(m);
+      row.appendChild(meta);
+      var strip = el('div', 'strip');
+      (e.photos || []).forEach(function (p) {
+        var by = person(p.photographer);
+        strip.appendChild(frame(p, 'Runway, ' + title + (p.look ? ', ' + p.look : ''), false, el('span', null, p.look || ''), by));
+      });
+      row.appendChild(strip);
+      box.appendChild(row);
+    });
+  }
+
+  function render(d) {
+    if (!d) d = { runway: [], shoots: [] };
+    if (d.version !== 2) d = fromV1(d);
+    renderHome(d); renderShoots(d.shoots); renderRunway(d.runway);
+    if (d.compcard) { var cc = document.getElementById('compcard'); cc.href = d.compcard; cc.setAttribute('download', ''); cc.hidden = false; }
   }
   fetch('site.json', { cache: 'no-cache' })
     .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) { if (!d) return; renderRunway(d.runway); renderPortfolio(d.portfolio); })
-    .catch(function () {});
+    .catch(function () { return null; })
+    .then(render);
 
-  // Menu
+  /* ---------- menu + pages ---------- */
   var btn = document.querySelector('.menu-btn');
   function setMenu(open) {
     document.body.classList.toggle('menu-open', open);
@@ -329,17 +410,13 @@
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   }
   btn.addEventListener('click', function () { setMenu(!document.body.classList.contains('menu-open')); });
-
-  // One page at a time, driven by the URL hash
-  var pages = ['home', 'digitals', 'portfolio', 'runway', 'contact'];
-  var titles = { home: 'Aurum Kathuria · Model', digitals: 'Digitals · Aurum Kathuria', portfolio: 'Portfolio · Aurum Kathuria', runway: 'Runway · Aurum Kathuria', contact: 'Contact · Aurum Kathuria' };
+  var pages = ['home', 'portfolio', 'runway', 'digitals', 'contact'];
+  var titles = { home: 'Aurum Kathuria · Model', portfolio: 'Portfolio · Aurum Kathuria', runway: 'Runway · Aurum Kathuria', digitals: 'Digitals · Aurum Kathuria', contact: 'Contact · Aurum Kathuria' };
   function show() {
     var id = location.hash.replace('#', '');
     if (pages.indexOf(id) === -1) id = 'home';
-    document.querySelectorAll('section[data-page]').forEach(function (s) {
-      s.classList.toggle('active', s.dataset.page === id);
-    });
-    document.querySelectorAll('nav.menu a').forEach(function (a) {
+    document.querySelectorAll('section[data-page]').forEach(function (s) { s.classList.toggle('active', s.dataset.page === id); });
+    document.querySelectorAll('nav.menu a, .nav-inline a').forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     document.title = titles[id];

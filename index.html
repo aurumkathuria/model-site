@@ -388,7 +388,7 @@
         photos = photos.concat(lp);
       });
       var base = { id: key, date: e.date, label: e.label, instagram: ig, photos: photos,
-                   venue: e.venue && (e.venue.name || e.venue.handle) ? { name: e.venue.name || '@' + e.venue.handle, city: '' } : null,
+                   venue: (function () { var w = who(e.venue); return w ? { name: w.name || '@' + w.handle, city: '' } : null; })(),
                    producers: uniq((e.producers || []).map(who)) };
       if (b.kind === 'runway') {
         base.show = e.name || e.label; base.designers = uniq(designers);

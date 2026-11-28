@@ -116,11 +116,13 @@
   /* Runway: one row per show */
   .show { display: grid; gap: 16px; padding: 26px 0; border-top: 1px solid var(--rule); }
   .show:first-child { border-top: 0; padding-top: 0; }
-  @media (min-width: 860px) { .show { grid-template-columns: 280px 1fr; gap: 32px; } }
+  @media (min-width: 860px) { .show { grid-template-columns: minmax(260px, 320px) minmax(0, 1fr); gap: 32px; } }
   .show .date { color: var(--ember); }
-  .show h3 { font-size: clamp(36px, 7vw, 52px); margin: 6px 0 8px; }
-  .show h3 a { text-decoration: none; } .show h3 a:hover { color: var(--ember); }
-  .show .meta { color: var(--dim); display: grid; gap: 2px; }
+  .show > div:first-child { min-width: 0; }
+  .show h3 { font-size: clamp(36px, 5vw, 52px); margin: 6px 0 12px; overflow-wrap: anywhere; }
+  .show .meta { color: var(--dim); display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; }
+  .show .meta dt { color: var(--dim); white-space: nowrap; }
+  .show .meta dd { color: var(--bone); overflow-wrap: anywhere; min-width: 0; }
   .show .meta a { color: var(--bone); text-decoration: none; }
   .show .meta a:hover { color: var(--ember); }
   .strip { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; scrollbar-width: thin; scrollbar-color: var(--maroon) transparent; }
@@ -463,18 +465,20 @@
       var row = el('article', 'show');
       var meta = el('div');
       meta.appendChild(el('div', 'label date', fmtDate(e.date, true)));
-      var designers = people(e.designers);
-      var title = designers ? designers.textContent : (e.designersText && e.designersText.join(', ')) || e.show || 'Show';
-      var h3 = el('h3', 'display'); if (designers) h3.appendChild(designers); else h3.textContent = title;
-      meta.appendChild(h3);
-      var m = el('div', 'meta label');
-      if (e.show && e.show !== title) m.appendChild(el('span', null, e.show));
-      if (e.venue && (e.venue.name || e.venue.city)) m.appendChild(el('span', null, [e.venue.name, e.venue.city].filter(Boolean).join(', ')));
-      var pr = people(e.producers); if (pr) { var w = el('span'); w.appendChild(document.createTextNode('Produced by ')); w.appendChild(pr); m.appendChild(w); }
-      var ig = igLink(e.instagram); if (ig) { ig.style.marginTop = '8px'; m.appendChild(ig); }
+      // Headline = the show; designers go in the credit lines below
+      var designers = e.designers || (e.designersText || []).map(function (t) { return /^@/.test(t) ? { handle: t.slice(1) } : { name: t }; });
+      var title = e.show || e.label || 'Show';
+      meta.appendChild(el('h3', 'display', title));
+      var m = el('dl', 'meta label');
+      function line(k, node) { if (!node) return; m.appendChild(el('dt', null, k)); var dd = el('dd'); dd.appendChild(node); m.appendChild(dd); }
+      var dz = people(designers); line(designers.length > 1 ? 'Designers' : 'Designer', dz);
+      if (e.venue && (e.venue.name || e.venue.city)) line('Venue', el('span', null, [e.venue.name, e.venue.city].filter(Boolean).join(', ')));
+      line('Produced by', people(e.producers));
       meta.appendChild(m);
+      var ig = igLink(e.instagram); if (ig) { ig.style.display = 'inline-block'; ig.style.marginTop = '12px'; meta.appendChild(ig); }
       row.appendChild(meta);
       var strip = el('div', 'strip');
+      var credit = dz ? dz.textContent : '';
       (e.photos || []).forEach(function (p) {
         var by = person(p.photographer);
         strip.appendChild(frame(p, p.alt || ('Runway, ' + title + (p.look ? ', ' + p.look : '')), false, el('span', null, p.look || ''), by));
